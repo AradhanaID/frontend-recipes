@@ -22,6 +22,7 @@
 
   /* Rules */
   --color-rule: var(--fr-rule);
+  --color-rule-strong: var(--fr-rule-strong);
   --color-rule-soft: var(--fr-rule-soft);
 
   /* Accent */

@@ -13,8 +13,9 @@
   --fr-ink-muted: #5a5a5a;
   --fr-ink-subtle: #747470;
 
-  /* Rules — the primary structural device */
-  --fr-rule: #2a2a2a;
+  /* Rules — soft divides, rule bounds, strong marks a control edge. A boundary
+     is a hairline tone; only controls and active markers earn the ink one. */
+  --fr-rule: #d1d1cc;
   --fr-rule-strong: #2a2a2a;
   --fr-rule-soft: #e2e2df;
 
@@ -117,7 +118,7 @@
   --fr-ink-muted: #a8a8a3;
   --fr-ink-subtle: #7d7d78;
 
-  --fr-rule: #f2f2ef;
+  --fr-rule: #3a3a37;
   --fr-rule-strong: #f2f2ef;
   --fr-rule-soft: #2b2b2b;
 
@@ -154,7 +155,7 @@
   --fr-ink: #ffffff;
   --fr-ink-muted: #b9b9b4;
   --fr-ink-subtle: #8e8e89;
-  --fr-rule: #ffffff;
+  --fr-rule: #4a4a48;
   --fr-rule-strong: #ffffff;
   --fr-rule-soft: #3f3f3f;
   --fr-accent: #6fcfc2;

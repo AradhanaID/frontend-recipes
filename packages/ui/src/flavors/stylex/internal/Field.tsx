@@ -107,7 +107,7 @@ const control = stylex.create({
     transitionTimingFunction: tokens.ease,
     "::placeholder": { color: tokens.inkSubtle },
     ":hover:not(:disabled):not([aria-invalid='true'])": {
-      borderColor: tokens.rule,
+      borderColor: tokens.ruleStrong,
     },
     ":focus-visible": {
       borderColor: tokens.accent,
@@ -140,7 +140,7 @@ const nativeCheck = stylex.create({
     backgroundColor: tokens.surface,
     borderStyle: "solid",
     borderWidth: tokens.ruleWidth,
-    borderColor: tokens.rule,
+    borderColor: tokens.ruleStrong,
     borderRadius: tokens.radius,
     display: "grid",
     placeContent: "center",

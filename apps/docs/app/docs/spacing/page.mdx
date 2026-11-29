@@ -46,10 +46,13 @@ It appears on `Dialog` and on cards that opt in with `raised`. It is a *hard off
 
 | Device | Used for |
 | --- | --- |
-| 1px `--fr-rule-soft` | Dividers inside a card, table row separators |
-| 1px `--fr-rule` | Card and control outlines, section boundaries |
-| 2px `--fr-rule` | Focus outlines, active tab markers, blockquote edge |
-| `--fr-shadow-hard` | Dialog, raised cards |
+| `--fr-rule-soft` | Dividers inside a card, table row separators |
+| `--fr-rule` | Card, table, dialog, and code-block outlines; section boundaries |
+| `--fr-rule-strong` | Control edges — secondary buttons, checkboxes, radios, switches — and the hard shadow |
+| 2px `--fr-ink` | Active tab marker, active rail item |
+| 2px `--fr-accent` | Focus rings, blockquote edge |
+
+A boundary between regions is a hairline tone, so the page reads as one surface rather than a wireframe. Only a control earns the strong rule, because a control's edge has to be identifiable at 16px and that is an accessibility floor rather than decoration.
 
 ## The ruled grid
 

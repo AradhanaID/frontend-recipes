@@ -113,7 +113,7 @@ const styles = stylex.create({
   secondary: {
     backgroundColor: tokens.surface,
     color: tokens.ink,
-    borderColor: tokens.rule,
+    borderColor: tokens.ruleStrong,
     ":hover:not(:disabled)": { backgroundColor: tokens.sunken },
     ":active:not(:disabled)": {
       backgroundColor: tokens.ink,
