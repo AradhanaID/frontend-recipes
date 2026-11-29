@@ -70,6 +70,9 @@
 .variantPrimary:hover:not(:disabled) {
   background: var(--fr-accent-hover);
   border-color: var(--fr-accent-hover);
+  /* Restated because the base layer's `a:hover` outranks this class, and a link
+     button would otherwise repaint its label to the hover background. */
+  color: var(--fr-accent-ink);
 }
 
 .variantPrimary:active:not(:disabled) {
@@ -86,6 +89,8 @@
 
 .variantSecondary:hover:not(:disabled) {
   background: var(--fr-surface-sunken);
+  /* See the note on primary. */
+  color: var(--fr-ink);
 }
 
 .variantSecondary:active:not(:disabled) {
@@ -101,6 +106,8 @@
 
 .variantGhost:hover:not(:disabled) {
   background: var(--fr-surface-sunken);
+  /* See the note on primary. */
+  color: var(--fr-ink);
 }
 
 .variantGhost:active:not(:disabled) {
