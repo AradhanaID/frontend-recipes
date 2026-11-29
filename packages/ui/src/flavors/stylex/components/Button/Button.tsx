@@ -1,10 +1,12 @@
-import { forwardRef } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { tokens } from "../../styles/tokens.stylex";
 import { sx } from "../../internal/sx";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
+
+/** Whichever element a branch renders, so the ref is the union of both. */
+type ButtonNode = HTMLButtonElement | HTMLAnchorElement;
 
 interface BaseProps {
   variant?: ButtonVariant;
@@ -18,15 +20,17 @@ interface BaseProps {
   iconEnd?: React.ReactNode;
   className?: string;
   children?: React.ReactNode;
+  /** Points at the rendered `<a>` or `<button>`, whichever this instance is. */
+  ref?: React.Ref<ButtonNode>;
 }
 
 type ButtonAsButton = BaseProps &
-  Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof BaseProps> & {
+  Omit<React.ComponentProps<"button">, keyof BaseProps> & {
     href?: undefined;
   };
 
 type ButtonAsLink = BaseProps &
-  Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, keyof BaseProps> & {
+  Omit<React.ComponentProps<"a">, keyof BaseProps> & {
     href: string;
   };
 
@@ -247,105 +251,113 @@ function stylesFor(
 }
 
 // A callback ref is assignable to both `<a ref>` and `<button ref>`; a
-// `ForwardedRef<A | B>` narrows to neither, which would need a cast.
-function refSetter<T>(ref: React.ForwardedRef<T>): (node: T | null) => void {
+// `Ref<A | B>` narrows to neither, which would need a cast.
+function refSetter<T>(ref: React.Ref<T> | undefined): (node: T | null) => void {
   return (node) => {
     if (typeof ref === "function") ref(node);
     else if (ref !== null && ref !== undefined) ref.current = node;
   };
 }
 
-const ButtonAnchor = forwardRef<HTMLAnchorElement, ButtonAsLink>(
-  function ButtonAnchor(props, ref) {
-    const {
-      variant = "secondary",
-      size = "md",
-      loading = false,
-      fullWidth = false,
-      iconStart,
-      iconEnd,
-      className,
-      children,
-      href,
-      ...anchorRest
-    } = props;
+type ButtonAnchorProps = Omit<ButtonAsLink, "ref"> & {
+  ref?: React.Ref<HTMLAnchorElement>;
+};
 
-    return (
-      <a
-        ref={ref}
-        href={href}
-        {...stylesFor(
-          variant,
-          size,
-          loading,
-          fullWidth,
-          className,
-          variant === "ghost",
-        )}
-        aria-busy={loading || undefined}
-        aria-disabled={loading || undefined}
-        tabIndex={loading ? -1 : undefined}
-        {...anchorRest}
-      >
-        <Content loading={loading} iconStart={iconStart} iconEnd={iconEnd}>
-          {children}
-        </Content>
-      </a>
-    );
-  },
-);
+function ButtonAnchor({
+  ref,
+  ...props
+}: ButtonAnchorProps): React.JSX.Element {
+  const {
+    variant = "secondary",
+    size = "md",
+    loading = false,
+    fullWidth = false,
+    iconStart,
+    iconEnd,
+    className,
+    children,
+    href,
+    ...anchorRest
+  } = props;
 
-const ButtonElement = forwardRef<HTMLButtonElement, ButtonAsButton>(
-  function ButtonElement(props, ref) {
-    const {
-      variant = "secondary",
-      size = "md",
-      loading = false,
-      fullWidth = false,
-      iconStart,
-      iconEnd,
-      className,
-      children,
-      type,
-      disabled,
-      ...buttonRest
-    } = props;
+  return (
+    <a
+      ref={ref}
+      href={href}
+      {...stylesFor(
+        variant,
+        size,
+        loading,
+        fullWidth,
+        className,
+        variant === "ghost",
+      )}
+      aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
+      tabIndex={loading ? -1 : undefined}
+      {...anchorRest}
+    >
+      <Content loading={loading} iconStart={iconStart} iconEnd={iconEnd}>
+        {children}
+      </Content>
+    </a>
+  );
+}
 
-    return (
-      <button
-        ref={ref}
-        type={type ?? "button"}
-        {...stylesFor(
-          variant,
-          size,
-          loading,
-          fullWidth,
-          className,
-          variant === "ghost",
-        )}
-        disabled={disabled || loading}
-        aria-busy={loading || undefined}
-        {...buttonRest}
-      >
-        <Content loading={loading} iconStart={iconStart} iconEnd={iconEnd}>
-          {children}
-        </Content>
-      </button>
-    );
-  },
-);
+type ButtonElementProps = Omit<ButtonAsButton, "ref"> & {
+  ref?: React.Ref<HTMLButtonElement>;
+};
+
+function ButtonElement({
+  ref,
+  ...props
+}: ButtonElementProps): React.JSX.Element {
+  const {
+    variant = "secondary",
+    size = "md",
+    loading = false,
+    fullWidth = false,
+    iconStart,
+    iconEnd,
+    className,
+    children,
+    type,
+    disabled,
+    ...buttonRest
+  } = props;
+
+  return (
+    <button
+      ref={ref}
+      type={type ?? "button"}
+      {...stylesFor(
+        variant,
+        size,
+        loading,
+        fullWidth,
+        className,
+        variant === "ghost",
+      )}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...buttonRest}
+    >
+      <Content loading={loading} iconStart={iconStart} iconEnd={iconEnd}>
+        {children}
+      </Content>
+    </button>
+  );
+}
 
 // Renders an anchor when `href` is present and a button otherwise, so a link
 // that acts like a button still looks like one without misreporting its role.
-export const Button = forwardRef<
-  HTMLButtonElement | HTMLAnchorElement,
-  ButtonProps
->(function Button(props, ref) {
-  const setRef = refSetter(ref);
-
+// `refSetter` is what lets the union ref reach either element.
+export function Button(props: ButtonProps): React.JSX.Element {
   if (typeof props.href === "string") {
-    return <ButtonAnchor {...props} ref={setRef} />;
+    const { ref, ...anchorProps } = props;
+    return <ButtonAnchor {...anchorProps} ref={refSetter(ref)} />;
   }
 
-  return <ButtonElement {...props} ref={setRef} />;
-});
+  const { ref, ...buttonProps } = props;
+  return <ButtonElement {...buttonProps} ref={refSetter(ref)} />;
+}

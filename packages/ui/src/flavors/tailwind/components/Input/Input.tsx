@@ -1,11 +1,10 @@
-import { forwardRef } from "react";
 import { cx } from "../../internal/cx";
 import { CONTROL, Field, useFieldContext } from "../../internal/Field";
 
 export type InputSize = "sm" | "md" | "lg";
 
 export interface InputProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+  extends Omit<React.ComponentProps<"input">, "size"> {
   /** Renders a label and wires its htmlFor automatically. */
   label?: string;
   hint?: string;
@@ -25,23 +24,19 @@ const SIZE = {
   lg: "min-h-control-lg px-4 py-3 text-base",
 } satisfies Record<InputSize, string>;
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  props,
+export function Input({
+  label,
+  hint,
+  error,
+  size = "md",
+  iconStart,
+  iconEnd,
+  optional,
+  className,
+  id,
   ref,
-) {
-  const {
-    label,
-    hint,
-    error,
-    size = "md",
-    iconStart,
-    iconEnd,
-    optional,
-    className,
-    id,
-    ...rest
-  } = props;
-
+  ...rest
+}: InputProps): React.JSX.Element {
   const fieldControl = (
     <InputControl
       ref={ref}
@@ -69,67 +64,70 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       {fieldControl}
     </Field>
   );
-});
+}
 
-interface InputControlProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+interface InputControlProps extends Omit<React.ComponentProps<"input">, "size"> {
   size: InputSize;
   iconStart?: React.ReactNode;
   iconEnd?: React.ReactNode;
   error?: string;
 }
 
-const InputControl = forwardRef<HTMLInputElement, InputControlProps>(
-  function InputControl(
-    { size, iconStart, iconEnd, className, id, error, ...rest },
-    ref,
-  ) {
-    const field = useFieldContext();
-    const controlId = id ?? field?.controlId;
-    const describedBy = field?.describedBy;
-    const invalid = error !== undefined || field?.invalid || rest["aria-invalid"];
+function InputControl({
+  size,
+  iconStart,
+  iconEnd,
+  className,
+  id,
+  error,
+  ref,
+  ...rest
+}: InputControlProps): React.JSX.Element {
+  const field = useFieldContext();
+  const controlId = id ?? field?.controlId;
+  const describedBy = field?.describedBy;
+  const invalid = error !== undefined || field?.invalid || rest["aria-invalid"];
 
-    const control = (
-      <input
-        ref={ref}
-        id={controlId}
-        className={cx(
-          CONTROL,
-          "block",
-          SIZE[size],
-          Boolean(iconStart) && "pl-9",
-          Boolean(iconEnd) && "pr-9",
-          className,
-        )}
-        aria-describedby={describedBy ?? rest["aria-describedby"]}
-        aria-invalid={invalid ? true : undefined}
-        aria-required={field?.required || rest["aria-required"] || undefined}
-        {...rest}
-      />
-    );
+  const control = (
+    <input
+      ref={ref}
+      id={controlId}
+      className={cx(
+        CONTROL,
+        "block",
+        SIZE[size],
+        Boolean(iconStart) && "pl-9",
+        Boolean(iconEnd) && "pr-9",
+        className,
+      )}
+      aria-describedby={describedBy ?? rest["aria-describedby"]}
+      aria-invalid={invalid ? true : undefined}
+      aria-required={field?.required || rest["aria-required"] || undefined}
+      {...rest}
+    />
+  );
 
-    if (!iconStart && !iconEnd) return control;
+  if (!iconStart && !iconEnd) return control;
 
-    return (
-      <span className="relative block [&>input]:w-full">
-        {iconStart ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 inline-flex -translate-y-1/2 items-center text-subtle [&>svg]:size-4"
-          >
-            {iconStart}
-          </span>
-        ) : null}
-        {control}
-        {iconEnd ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 right-3 inline-flex -translate-y-1/2 items-center text-subtle [&>svg]:size-4"
-          >
-            {iconEnd}
-          </span>
-        ) : null}
-      </span>
-    );
-  },
-);
+  return (
+    <span className="relative block [&>input]:w-full">
+      {iconStart ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-3 inline-flex -translate-y-1/2 items-center text-subtle [&>svg]:size-4"
+        >
+          {iconStart}
+        </span>
+      ) : null}
+      {control}
+      {iconEnd ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-3 inline-flex -translate-y-1/2 items-center text-subtle [&>svg]:size-4"
+        >
+          {iconEnd}
+        </span>
+      ) : null}
+    </span>
+  );
+}

@@ -1,11 +1,11 @@
-import { forwardRef, useId } from "react";
+import { useId } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { tokens } from "../../styles/tokens.stylex";
 import { sx } from "../../internal/sx";
 import { fieldStyles, nativeCheckStyles } from "../../internal/Field";
 
 export interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+  extends Omit<React.ComponentProps<"input">, "type" | "size"> {
   label?: string;
   hint?: string;
   error?: string;
@@ -86,57 +86,62 @@ const styles = stylex.create({
 
 // A real checkbox with `appearance: none`, so the box looks like a hard square
 // while checked state, form submission, and keyboard behaviour stay native.
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  function Checkbox(props, ref) {
-    const { label, hint, error, inline = true, className, id, ...rest } = props;
+export function Checkbox({
+  label,
+  hint,
+  error,
+  inline = true,
+  className,
+  id,
+  ref,
+  ...rest
+}: CheckboxProps): React.JSX.Element {
+  const generatedId = useId();
+  const inputId = id ?? `fr-checkbox-${generatedId}`;
+  const hintId = hint ? `${inputId}-hint` : undefined;
+  const errorId = error ? `${inputId}-error` : undefined;
+  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const disabled = Boolean(rest.disabled);
 
-    const generatedId = useId();
-    const inputId = id ?? `fr-checkbox-${generatedId}`;
-    const hintId = hint ? `${inputId}-hint` : undefined;
-    const errorId = error ? `${inputId}-error` : undefined;
-    const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
-    const disabled = Boolean(rest.disabled);
-
-    return (
-      <div {...sx(className, styles.check)}>
-        <div {...stylex.props(styles.row, !inline && styles.stacked)}>
-          <input
-            ref={ref}
-            id={inputId}
-            type="checkbox"
-            {...sx(
-              undefined,
-              nativeCheckStyles.nativeCheck,
-              styles.input,
-            )}
-            aria-describedby={describedBy}
-            aria-invalid={error !== undefined ? true : undefined}
-            {...rest}
-          />
-          {label ? (
-            <label
-              {...stylex.props(styles.label, disabled && styles.labelDisabled)}
-              htmlFor={inputId}
-            >
-              {label}
-            </label>
-          ) : null}
-        </div>
-        {hint ? (
-          <p {...stylex.props(fieldStyles.hint, styles.hint)} id={hintId}>
-            {hint}
-          </p>
-        ) : null}
-        {error ? (
-          <p {...stylex.props(fieldStyles.error)} id={errorId} role="alert">
-            <span
-              aria-hidden="true"
-              {...stylex.props(fieldStyles.errorBullet)}
-            />
-            {error}
-          </p>
+  return (
+    <div {...sx(className, styles.check)}>
+      <div {...stylex.props(styles.row, !inline && styles.stacked)}>
+        <input
+          ref={ref}
+          id={inputId}
+          type="checkbox"
+          {...sx(
+            undefined,
+            nativeCheckStyles.nativeCheck,
+            styles.input,
+          )}
+          aria-describedby={describedBy}
+          aria-invalid={error !== undefined ? true : undefined}
+          {...rest}
+        />
+        {label ? (
+          <label
+            {...stylex.props(styles.label, disabled && styles.labelDisabled)}
+            htmlFor={inputId}
+          >
+            {label}
+          </label>
         ) : null}
       </div>
-    );
-  },
-);
+      {hint ? (
+        <p {...stylex.props(fieldStyles.hint, styles.hint)} id={hintId}>
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p {...stylex.props(fieldStyles.error)} id={errorId} role="alert">
+          <span
+            aria-hidden="true"
+            {...stylex.props(fieldStyles.errorBullet)}
+          />
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

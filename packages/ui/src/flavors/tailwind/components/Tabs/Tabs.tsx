@@ -1,6 +1,5 @@
 import {
   createContext,
-  forwardRef,
   useCallback,
   useContext,
   useId,
@@ -172,7 +171,7 @@ export function TabsList({
 }
 
 export interface TabsTriggerProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value"> {
+  extends Omit<React.ComponentProps<"button">, "value"> {
   value: string;
   children: React.ReactNode;
   /** Optional count shown as a square counter after the label. */
@@ -202,60 +201,64 @@ const TRIGGER_VERTICAL = [
   "aria-selected:bg-sunken aria-selected:border-r-ink",
 ].join(" ");
 
-export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  function TabsTrigger(
-    { value, count, className, children, onClick, disabled, ...rest },
-    ref,
-  ) {
-    const context = useTabsContext("Tabs.Trigger");
-    const isSelected = context.value === value;
+export function TabsTrigger({
+  value,
+  count,
+  className,
+  children,
+  onClick,
+  disabled,
+  ref,
+  ...rest
+}: TabsTriggerProps): React.JSX.Element {
+  const context = useTabsContext("Tabs.Trigger");
+  const isSelected = context.value === value;
 
-    const setNode = (node: HTMLButtonElement | null) => {
-      context.registerTrigger(value, node);
-      if (typeof ref === "function") ref(node);
-      else if (ref) ref.current = node;
-    };
+  const setNode = (node: HTMLButtonElement | null) => {
+    context.registerTrigger(value, node);
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
 
-    return (
-      <button
-        ref={setNode}
-        type="button"
-        role="tab"
-        id={`${context.baseId}-tab-${value}`}
-        aria-selected={isSelected}
-        aria-controls={`${context.baseId}-panel-${value}`}
-        tabIndex={isSelected ? 0 : -1}
-        disabled={disabled}
-        className={cx(
-          context.orientation === "vertical"
-            ? TRIGGER_VERTICAL
-            : TRIGGER_HORIZONTAL,
-          className,
-        )}
-        onClick={(event) => {
-          onClick?.(event);
-          if (!event.defaultPrevented) context.setValue(value);
-        }}
-        {...rest}
-      >
-        <span>{children}</span>
-        {count !== undefined ? (
-          <span
-            className={cx(
-              "inline-grid h-[1.125rem] min-w-5 place-items-center rounded-none px-1",
-              "border border-rule-soft bg-sunken",
-              "font-mono text-nano font-medium tabular-nums text-muted",
-              isSelected && "border-ink bg-ink text-paper",
-            )}
-            aria-hidden="true"
-          >
-            {count}
-          </span>
-        ) : null}
-      </button>
-    );
-  },
-);
+  return (
+    <button
+      ref={setNode}
+      type="button"
+      role="tab"
+      id={`${context.baseId}-tab-${value}`}
+      aria-selected={isSelected}
+      aria-controls={`${context.baseId}-panel-${value}`}
+      tabIndex={isSelected ? 0 : -1}
+      disabled={disabled}
+      className={cx(
+        context.orientation === "vertical"
+          ? TRIGGER_VERTICAL
+          : TRIGGER_HORIZONTAL,
+        className,
+      )}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) context.setValue(value);
+      }}
+      {...rest}
+    >
+      <span>{children}</span>
+      {count !== undefined ? (
+        <span
+          className={cx(
+            "inline-grid h-[1.125rem] min-w-5 place-items-center rounded-none px-1",
+            "border border-rule-soft bg-sunken",
+            "font-mono text-nano font-medium tabular-nums text-muted",
+            isSelected && "border-ink bg-ink text-paper",
+          )}
+          aria-hidden="true"
+        >
+          {count}
+        </span>
+      ) : null}
+    </button>
+  );
+}
 
 export interface TabsPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
