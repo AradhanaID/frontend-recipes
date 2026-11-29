@@ -213,17 +213,15 @@
 
 /* ---- Sidebar rail ---- */
 
+/* The gap alone separates groups; it is wide enough to read as a break without a rule. */
 .rail__group + .rail__group {
-  margin-top: var(--fr-space-5);
-  padding-top: var(--fr-space-4);
-  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  margin-top: var(--fr-space-6);
 }
 
+/* Shares the text column of .rail__link so every label in the rail lines up. */
 .rail__title {
-  display: flex;
-  align-items: center;
-  gap: var(--fr-space-2);
   margin-bottom: var(--fr-space-2);
+  padding-left: calc(var(--fr-rule-width-strong) + var(--fr-space-3));
   font-size: var(--fr-text-small);
   font-weight: var(--fr-weight-semibold);
   color: var(--fr-ink);
