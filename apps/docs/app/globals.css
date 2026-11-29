@@ -344,6 +344,40 @@
   scroll-margin-top: 4.5rem;
 }
 
+/* Part of the heading line, not a floating control: quiet until the heading is
+   hovered or the button itself is focused, and always on where hover is absent. */
+.heading-anchor {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35em;
+  padding: 0.15em;
+  vertical-align: middle;
+  background: transparent;
+  border: 0;
+  color: var(--fr-ink-subtle);
+  opacity: 0;
+  cursor: pointer;
+  transition:
+    opacity var(--fr-duration-fast) var(--fr-ease),
+    color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.heading-anchor:hover {
+  color: var(--fr-ink);
+}
+
+@media (hover: none) {
+  .heading-anchor {
+    opacity: 1;
+  }
+}
+
 .prose h4 {
   margin-top: var(--fr-space-5);
   font-size: var(--fr-text-body);

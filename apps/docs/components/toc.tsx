@@ -1,7 +1,10 @@
 "use client";
 
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { Check } from "@phosphor-icons/react/dist/ssr/Check";
+import { LinkSimple } from "@phosphor-icons/react/dist/ssr/LinkSimple";
 import { slugify } from "@frontend-recipes/ui";
+import { anchorUrl } from "@/lib/anchor";
 
 export interface TocEntry {
   id: string;
@@ -74,7 +77,53 @@ export function TocHeading({
   return (
     <Tag id={id} className={className}>
       {children}
+      {text ? <HeadingAnchor id={id} title={text} /> : null}
     </Tag>
+  );
+}
+
+// The icon sits inside the heading so the link is part of the line rather than a
+// floating control; the click copies instead of navigating, because the reader
+// already has the page open and usually wants to paste the link elsewhere.
+function HeadingAnchor({
+  id,
+  title,
+}: {
+  id: string;
+  title: string;
+}): React.JSX.Element {
+  const [copied, setCopied] = useState(false);
+
+  const copy = useCallback(async () => {
+    const url = anchorUrl(window.location.href, id);
+    window.history.replaceState(null, "", url);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // Clipboard permission denied; the address bar already carries the anchor.
+    }
+  }, [id]);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="heading-anchor"
+        aria-label={`Copy link to ${title}`}
+        onClick={copy}
+      >
+        {copied ? (
+          <Check size={12} weight="bold" aria-hidden="true" />
+        ) : (
+          <LinkSimple size={12} aria-hidden="true" />
+        )}
+      </button>
+      <span className="fr-visually-hidden" role="status">
+        {copied ? "Link copied" : ""}
+      </span>
+    </>
   );
 }
 
