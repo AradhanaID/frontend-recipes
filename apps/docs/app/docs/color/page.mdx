@@ -1,0 +1,80 @@
+import { AccentSwatches, CoreSwatches, StatusSwatches } from "@/components/Specimens";
+import { Note } from "@/components/DocBlocks";
+
+export const metadata = {
+  title: "Color",
+};
+
+Pure white ground, grayish-black ink, and one accent: **Aston Martin Racing Green** `#00665E`.
+
+There is no secondary brand colour, no gradient, and no tint scale. That is not a limitation of effort — it is the system. When everything is neutral except the one thing you can act on, affordances stop competing with decoration.
+
+## Ground and ink
+
+<CoreSwatches />
+
+The ground is pure `#FFFFFF`, and separation comes from rules rather than from tinted surfaces. A page and a card are the same colour; what distinguishes them is a 1px line, which is why the system reads as a technical drawing rather than a stack of panels.
+
+Ink is `#2A2A2A`, not black. It measures 14.35:1 on white — comfortably AAA — and avoids the glare of a pure `#000` on a pure white field while still reading as ink at every size.
+
+## The accent
+
+<AccentSwatches />
+
+`#00665E` is the published Aston Martin Racing Green, used here as the library's only accent at **6.86:1** on white.
+
+It has exactly four jobs, and a given view uses it for **one** of them:
+
+1. The primary button — the action the user came to do.
+2. The focus ring, on views with no primary action.
+3. The active indicator in navigation.
+4. Inline links inside prose, and selected fills via `--fr-accent-soft`.
+
+<Note title="The accent is already spoken for" tone="warn">
+  Racing Green fills the primary button. That means on a view with a primary
+  action, the focus ring stays ink and the active rail item uses weight rather
+  than colour. Do not put green on the button, the link, the badge, and the focus
+  ring in the same view — that is the `accent everywhere` tell, not a brand.
+</Note>
+
+## Status colours
+
+<StatusSwatches />
+
+Each is tuned for AA on its own ground: danger 7.28:1, success 6.48:1, warning 6.83:1 on white. None of them is the accent, so a status never reads as interactivity.
+
+## Contrast
+
+Every text/background pairing in the library meets WCAG AA at minimum.
+
+| Pairing | Ratio | Result |
+| --- | --- | --- |
+| Ink on paper | 14.35:1 | AAA |
+| Ink muted on paper | 6.90:1 | AAA |
+| Ink subtle on paper | 4.69:1 | AA |
+| Racing Green on paper | 6.86:1 | AA |
+| White on Racing Green | 6.86:1 | AA |
+| Danger on paper | 7.28:1 | AA |
+
+These are the light-theme values. The dark theme is tuned separately rather than inverted — inverting a palette is how you end up with `#FFFFFF` text on pure black, which smears on OLED displays and reads louder than it needs to. The dark accent lifts to `#6FCFC2`, which measures 10.67:1 on the `#0B0B0B` ground.
+
+## Dark mode
+
+Dark mode swaps the token set wholesale. Nothing in a component knows which theme is active; components read tokens, and the tokens change.
+
+```html
+<html data-theme="dark">
+```
+
+See [Theming](/docs/theming) for the mechanism and how to override it.
+
+## Colour is never the only signal
+
+Every place colour conveys something, shape or text conveys it too:
+
+- An error field has a red rule *and* an error message with a square bullet.
+- A selected tab has a green indicator *and* different type weight.
+- A checked checkbox has a filled ink square *and* a drawn tick.
+- A badge has a tone colour *and* a bordered box with a label.
+
+That is what makes the palette safe for the roughly one in twelve men with some form of colour vision deficiency, and it is a hard rule for any new component.

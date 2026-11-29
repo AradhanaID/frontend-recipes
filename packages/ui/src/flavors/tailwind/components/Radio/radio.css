@@ -1,0 +1,8 @@
+/* The dot is generated content on the square, which Tailwind cannot reach. */
+
+.fr-radio:checked::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--fr-ink);
+}

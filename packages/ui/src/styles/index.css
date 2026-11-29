@@ -1,0 +1,17 @@
+/* Consumers import this once, and order matters: tokens, then the base layer,
+   then component styles. */
+@import "./tokens.css";
+@import "./base.css";
+
+@import "../components/Button/button.css";
+@import "../components/Badge/badge.css";
+@import "../components/Input/input.css";
+@import "../components/Textarea/textarea.css";
+@import "../components/Select/select.css";
+@import "../components/Checkbox/checkbox.css";
+@import "../components/Radio/radio.css";
+@import "../components/Switch/switch.css";
+@import "../components/Card/card.css";
+@import "../components/Tabs/tabs.css";
+@import "../components/Dialog/dialog.css";
+@import "../components/Table/table.css";

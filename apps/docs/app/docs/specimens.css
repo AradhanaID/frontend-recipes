@@ -1,0 +1,194 @@
+/* Specimen grids for the foundations pages, docs-only; everything is ruled, not boxed. */
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0;
+  margin: var(--fr-space-5) 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-left: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.swatch {
+  border-right: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  background: var(--fr-surface);
+}
+
+.swatch__chip {
+  height: 4rem;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.swatch__meta {
+  padding: var(--fr-space-2) var(--fr-space-3) var(--fr-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.swatch__name {
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+}
+
+.swatch__token {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-subtle);
+  word-break: break-all;
+}
+
+.swatch__value {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-subtle);
+  line-height: 1.5;
+}
+
+/* Type specimens */
+.type-row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--fr-space-4);
+  align-items: baseline;
+  padding: var(--fr-space-3) 0;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.type-row:first-child {
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.type-row__meta {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-subtle);
+  line-height: 1.7;
+}
+
+.type-row__sample {
+  color: var(--fr-ink);
+  overflow-wrap: anywhere;
+}
+
+.type-display {
+  font-size: var(--fr-text-display);
+  font-weight: var(--fr-weight-semibold);
+  line-height: var(--fr-leading-display);
+  letter-spacing: var(--fr-tracking-display);
+}
+
+.type-h1 {
+  font-size: var(--fr-text-h1);
+  font-weight: var(--fr-weight-semibold);
+  line-height: var(--fr-leading-heading);
+}
+
+.type-h2 {
+  font-size: var(--fr-text-h2);
+  font-weight: var(--fr-weight-semibold);
+  line-height: var(--fr-leading-heading);
+}
+
+.type-h3 {
+  font-size: var(--fr-text-h3);
+  font-weight: var(--fr-weight-semibold);
+  line-height: var(--fr-leading-heading);
+}
+
+.type-body {
+  font-size: var(--fr-text-body);
+  line-height: var(--fr-leading-body);
+}
+
+.type-small {
+  font-size: var(--fr-text-small);
+  line-height: 1.5;
+}
+
+.type-micro {
+  font-size: var(--fr-text-micro);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: var(--fr-tracking-micro);
+  text-transform: uppercase;
+}
+
+/* Weight axis specimen */
+.weights {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: var(--fr-space-5) 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.weight-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--fr-space-4);
+  align-items: baseline;
+  padding: var(--fr-space-3) 0;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.weight-row__label {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-subtle);
+}
+
+.weight-row__sample {
+  font-size: 1.375rem;
+  color: var(--fr-ink);
+}
+
+/* Spacing scale */
+.space-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: var(--fr-space-5) 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.space-row {
+  display: grid;
+  grid-template-columns: 6.5rem 3rem minmax(0, 1fr);
+  gap: var(--fr-space-4);
+  align-items: center;
+  padding: var(--fr-space-2) 0;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.space-row__token,
+.space-row__value {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-subtle);
+}
+
+.space-row__bar {
+  height: 0.5rem;
+  background: var(--fr-accent);
+}
+
+/* Radius demonstration */
+.radius-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--fr-space-3);
+  align-items: center;
+  margin: var(--fr-space-5) 0;
+}
+
+.radius-demo__box {
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-muted);
+}

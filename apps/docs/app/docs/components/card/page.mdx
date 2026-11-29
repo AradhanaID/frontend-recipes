@@ -1,0 +1,110 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  CardBasic,
+  CardWithEyebrow,
+  CardRaised,
+} from "@/demos/card";
+
+export const metadata = {
+  title: "Card",
+};
+
+A ruled container. Compound: `Card` with `Header`, `Body`, `Footer`, and `Eyebrow` sections separated by full-bleed 1px rules.
+
+The point of the card is that it is a *cell*, not a floating panel. Because its outline uses the same 1px rule as everything else, cards can sit edge to edge and read as one continuous grid.
+
+## Copy source
+
+<CopySource components={["Card"]} />
+
+## Basic
+
+<Preview
+  label="Header, body, footer"
+  code={`<Card>
+  <Card.Header>
+    <h3>A recipe</h3>
+    <p className="fr-field__hint">Cards are ruled cells.</p>
+  </Card.Header>
+  <Card.Body>
+    <p className="fr-field__hint">One when the content has a beginning, middle, and end.</p>
+  </Card.Body>
+  <Card.Footer>
+    <Button size="sm" variant="primary">Open</Button>
+    <Button size="sm" variant="ghost">Dismiss</Button>
+  </Card.Footer>
+</Card>`}
+>
+  <CardBasic />
+</Preview>
+
+Sections are optional and independent. A card with only a `Body` is perfectly valid — it is then just a ruled box.
+
+## Eyebrow
+
+<Preview
+  label="Labelled stat cards"
+  code={`<Card>
+  <Card.Eyebrow>Deploy</Card.Eyebrow>
+  <Card.Body>
+    <div style={{ fontSize: "var(--fr-text-h2)" }}>42</div>
+    <p className="fr-field__hint">Builds this week</p>
+  </Card.Body>
+</Card>`}
+>
+  <CardWithEyebrow />
+</Preview>
+
+`Card.Eyebrow` is a sunken strip with a micro-label. It is the right place for a category or a metric name, sitting above a value.
+
+## Raised
+
+<Preview
+  label="Flat versus raised"
+  code={`<Card>…</Card>
+<Card raised>…</Card>`}
+>
+  <CardRaised />
+</Preview>
+
+`raised` adds the hard 3px offset shadow. Use it sparingly: a grid of raised cards looks like a toy, and the shadow loses all meaning when everything has one. `Dialog` uses the same shadow, which is a hint that raised means "above the plane".
+
+
+## Props
+
+<PropsTable
+  caption="Card props"
+  rows={[
+    { name: "flush", type: "boolean", defaultValue: "false", description: "Removes internal padding so media or a table sits flush to the rule." },
+    { name: "raised", type: "boolean", defaultValue: "false", description: "Adds the hard 3px offset shadow." },
+    { name: "children", type: "ReactNode", required: true, description: "Card sections, or any content." },
+  ]}
+/>
+
+Sub-components (`Card.Header`, `Card.Body`, `Card.Footer`, `Card.Eyebrow`) accept standard `div` props.
+
+## Accessibility
+
+A card is a `<div>`. It adds no semantics, which is correct: a group of related content is only a landmark when it is genuinely a region, and most cards do not warrant that.
+
+- If a card is a link target, wrap the whole card in an anchor or add a single anchor inside with a descriptive label — do not put a click handler on the container with no keyboard route.
+- Headings inside `Card.Header` should follow the page's heading order. The component does not enforce an `h3`; it styles whatever you give it.
+- `Card.Footer` uses `display: flex`, so if it contains several actions the DOM order is the focus order. Put the primary action first or last consistently, not in the middle.
+
+<Note title="Do not make cards interactive" tone="warn">
+  A card with `onClick` and no focusable element inside is unreachable by
+  keyboard. If the whole card should be clickable, render an anchor that fills
+  it, or put a visible link inside.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Place cards edge to edge when they form a group — the shared rule weight makes a grid.</Do>
+  <Dont>Give every card a `raised` shadow. It stops meaning anything.</Dont>
+  <Do>Keep one clear action in the footer.</Do>
+  <Dont>Nest cards. Use a rule or an eyebrow to group inside instead.</Dont>
+</DoDont>

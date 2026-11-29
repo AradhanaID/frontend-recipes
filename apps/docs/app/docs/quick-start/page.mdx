@@ -1,0 +1,121 @@
+import { Preview } from "@/components/Preview";
+import { Note } from "@/components/DocBlocks";
+import { CopySource } from "@/components/CopySource";
+import { QuickStartDemo } from "@/demos/quick-start";
+
+export const metadata = {
+  title: "Quick start",
+};
+
+This page builds a working settings form: a labelled field, a radio group, a primary action, and a confirmation dialog. Every component is copied from its own page, and none of them is wrapped in anything.
+
+## Copy a component
+
+Every component page opens with a **Copy source** block containing the real files. Here is the smallest one, `Button`, so you can see the shape of it. The picker above it switches between CSS Modules, Tailwind, and StyleX — pick one and stay with it.
+
+<CopySource components={["Button"]} />
+
+That is the whole setup. No manifest entry, no build step, no import specifier to resolve. The form below also needs `Input`, `Radio`, and `Dialog` — copy each from its page the same way, and take the shared `tokens.css` and `base.css` once.
+
+## The form
+
+This is the entire component: four pieces of local state and the copied files.
+
+<Preview
+  label="A working settings form"
+  align="start"
+  muted
+  code={`"use client";
+
+import { useState } from "react";
+import { Input } from "../ui/components/Input/Input";
+import { Radio, RadioGroup } from "../ui/components/Radio/Radio";
+import { Button } from "../ui/components/Button/Button";
+import { Dialog } from "../ui/components/Dialog/Dialog";
+
+export function WorkspaceSettings() {
+  const [workspace, setWorkspace] = useState("");
+  const [error, setError] = useState<string | undefined>();
+  const [plan, setPlan] = useState("team");
+  const [open, setOpen] = useState(false);
+
+  const save = () => {
+    if (workspace.trim().length < 3) {
+      setError("Use at least three characters.");
+      return;
+    }
+    setError(undefined);
+    setOpen(true);
+  };
+
+  return (
+    <div style={{ display: "grid", gap: "var(--fr-space-4)" }}>
+      <Input
+        label="Workspace name"
+        value={workspace}
+        onChange={(event) => setWorkspace(event.target.value)}
+        error={error}
+        required
+      />
+      <RadioGroup label="Plan" value={plan} onValueChange={setPlan}>
+        <Radio value="free" label="Free" />
+        <Radio value="team" label="Team" />
+      </RadioGroup>
+      <Button variant="primary" onClick={save}>Save changes</Button>
+
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Apply these settings?"
+        footer={
+          <>
+            <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="primary" onClick={() => setOpen(false)}>Apply</Button>
+          </>
+        }
+      >
+        Everyone in this workspace will be affected immediately.
+      </Dialog>
+    </div>
+  );
+}`}
+>
+  <QuickStartDemo />
+</Preview>
+
+## What this example demonstrates
+
+### Labels are not optional
+
+Every form control takes a `label`. The component renders it and wires `htmlFor`, `aria-describedby`, and `aria-invalid` for you. There is no path where a control has no accessible name, because there is no prop that removes one.
+
+### Errors are announced
+
+Passing `error` does three things at once: the control gets `aria-invalid="true"`, the message is linked via `aria-describedby`, and the message is rendered in a `role="alert"` region so a screen reader interrupts to read it. You do not need to manage any of that.
+
+### The dialog traps focus
+
+`Dialog` is a portal to `document.body` with a focus trap, Escape handling, a scroll lock, and focus restoration on close. The element that opened it gets focus back when it closes — try it with the keyboard.
+
+<Note title="One dialog at a time, by design">
+  There is no stacking manager. Nested dialogs are a symptom of a flow that is
+  doing too much in one place; split it into steps instead. If you genuinely
+  need them, mounting two dialogs works, but focus order will be the browser's,
+  not a stack&rsquo;s.
+</Note>
+
+## Composing rather than configuring
+
+Notice that the form is not a `<Form>` component with a schema prop. It is ordinary React with a `grid` doing layout. The library gives you the interactive primitives and stays out of the composition, which is why there is no `FormField` abstraction to learn.
+
+When you need spacing, use the token scale directly:
+
+```tsx
+<div style={{ display: "grid", gap: "var(--fr-space-4)" }}>
+```
+
+That is the whole layout system for application code. If you would rather not write inline styles, use a class with the same properties — the tokens are the contract, not the inline style.
+
+## Editing a component
+
+Because the component is a file in your project, changing it is a normal edit. It is not a fork and it is not a patch: the file you have is the library. When a component page ships a fix, the copy block shows the fixed version, and applying it is a diff you make yourself.

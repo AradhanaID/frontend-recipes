@@ -1,0 +1,74 @@
+/* The shared box for inputs, selects, and textareas. Each component imports
+   this file rather than inheriting a global class, so the hashed name cannot
+   collide with the host app's `.control`. */
+
+.control {
+  width: 100%;
+  min-height: var(--fr-control-md);
+  padding: var(--fr-space-2) var(--fr-space-3);
+  background: var(--fr-surface);
+  color: var(--fr-ink);
+  border: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-radius: var(--fr-radius);
+  font-size: var(--fr-text-body);
+  line-height: 1.4;
+  outline-offset: 0;
+  transition:
+    border-color var(--fr-duration-fast) var(--fr-ease),
+    background-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.control::placeholder {
+  color: var(--fr-ink-subtle);
+}
+
+.control:hover:not(:disabled):not([aria-invalid="true"]) {
+  border-color: var(--fr-rule);
+}
+
+.control:focus-visible {
+  border-color: var(--fr-accent);
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--fr-danger);
+}
+
+.control[aria-invalid="true"]:focus-visible {
+  outline-color: var(--fr-danger);
+}
+
+.control:disabled {
+  background: var(--fr-disabled-surface);
+  color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+  border-color: var(--fr-disabled-surface);
+}
+
+/* The native checkbox and radio, restyled as hard squares. Shared by Checkbox
+   and Radio for the same reason the control box is: two components, one look. */
+.nativeCheck {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: var(--fr-surface);
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--fr-duration-fast) var(--fr-ease),
+    border-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.nativeCheck:disabled {
+  border-color: var(--fr-disabled-ink);
+  background: var(--fr-disabled-surface);
+  cursor: not-allowed;
+}

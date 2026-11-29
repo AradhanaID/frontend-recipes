@@ -1,0 +1,84 @@
+/* Table — a collapsed 1px grid. Headers are uppercase micro-labels. */
+
+.scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  background: var(--fr-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fr-text-small);
+  text-align: left;
+}
+
+.caption {
+  caption-side: bottom;
+  padding: var(--fr-space-2) var(--fr-space-3);
+  font-size: var(--fr-text-micro);
+  color: var(--fr-ink-subtle);
+  text-align: left;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.cell {
+  padding: var(--fr-space-3);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  vertical-align: middle;
+  color: var(--fr-ink);
+  line-height: 1.4;
+}
+
+.body .row:last-child > .cell {
+  border-bottom: 0;
+}
+
+/* Header cells: uppercase, tracked, ruled against the body with ink. */
+.cellHead {
+  position: relative;
+  top: 0;
+  z-index: 10;
+  background: var(--fr-surface-sunken);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+  font-size: var(--fr-text-micro);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: var(--fr-tracking-micro);
+  text-transform: uppercase;
+  color: var(--fr-ink-muted);
+  white-space: nowrap;
+}
+
+/* Only when the table asks for it: a header that always sticks is a header that
+   covers content in a short table. */
+.cellHeadSticky {
+  position: sticky;
+  top: 0;
+}
+
+.row {
+  transition: background-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.body .row:hover {
+  background: var(--fr-surface-sunken);
+}
+
+.rowSelected,
+.rowSelected:hover {
+  background: var(--fr-accent-soft);
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.mono {
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-micro);
+  letter-spacing: 0.01em;
+}

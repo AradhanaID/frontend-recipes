@@ -1,0 +1,18 @@
+/* Textarea — vertical resize only, ruled border, square corners. */
+
+.fr-textarea {
+  display: block;
+  min-height: 6.5rem;
+  padding: var(--fr-space-3);
+  resize: vertical;
+  line-height: var(--fr-leading-body);
+}
+
+.fr-textarea__count {
+  align-self: flex-end;
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-micro);
+  letter-spacing: 0.02em;
+  color: var(--fr-ink-subtle);
+  font-variant-numeric: tabular-nums;
+}

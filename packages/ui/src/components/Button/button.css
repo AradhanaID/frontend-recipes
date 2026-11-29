@@ -1,0 +1,167 @@
+/* Button — square, ruled, and flat. The only motion is a colour change. */
+
+.fr-button {
+  --fr-button-height: var(--fr-control-md);
+  --fr-button-pad: var(--fr-space-4);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fr-space-2);
+  min-height: var(--fr-button-height);
+  padding: 0 var(--fr-button-pad);
+  border: var(--fr-rule-width) solid transparent;
+  border-radius: var(--fr-radius);
+  font-family: var(--fr-font-sans);
+  font-size: var(--fr-text-body);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--fr-duration-fast) var(--fr-ease),
+    color var(--fr-duration-fast) var(--fr-ease),
+    border-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.fr-button:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+/* The primary button is filled with the accent, so a ring in the same colour
+   would be invisible against its own edge. Focus marks it in ink instead. */
+.fr-button--primary:focus-visible,
+.fr-button--danger:focus-visible {
+  outline-color: var(--fr-ink);
+}
+
+/* Sizes */
+
+.fr-button--sm {
+  --fr-button-height: var(--fr-control-sm);
+  --fr-button-pad: var(--fr-space-3);
+  font-size: var(--fr-text-small);
+}
+
+.fr-button--lg {
+  --fr-button-height: var(--fr-control-lg);
+  --fr-button-pad: var(--fr-space-5);
+  font-size: 1rem;
+}
+
+.fr-button--full {
+  width: 100%;
+}
+
+/* Variants: primary is the strongest call to action, secondary the workhorse,
+   ghost has no chrome until hovered, danger is for destructive confirmation. */
+
+.fr-button--primary {
+  background: var(--fr-accent);
+  color: var(--fr-accent-ink);
+  border-color: var(--fr-accent);
+}
+
+.fr-button--primary:hover:not(:disabled) {
+  background: var(--fr-accent-hover);
+  border-color: var(--fr-accent-hover);
+}
+
+.fr-button--primary:active:not(:disabled) {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+.fr-button--secondary {
+  background: var(--fr-surface);
+  color: var(--fr-ink);
+  border-color: var(--fr-rule);
+}
+
+.fr-button--secondary:hover:not(:disabled) {
+  background: var(--fr-surface-sunken);
+}
+
+.fr-button--secondary:active:not(:disabled) {
+  background: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+.fr-button--ghost {
+  background: transparent;
+  color: var(--fr-ink);
+  border-color: transparent;
+}
+
+.fr-button--ghost:hover:not(:disabled) {
+  background: var(--fr-surface-sunken);
+}
+
+.fr-button--ghost:active:not(:disabled) {
+  background: var(--fr-rule-soft);
+}
+
+.fr-button--danger {
+  background: var(--fr-danger);
+  color: var(--fr-danger-ink);
+  border-color: var(--fr-danger);
+}
+
+.fr-button--danger:hover:not(:disabled) {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+/* Disabled and loading */
+
+.fr-button:disabled,
+.fr-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: var(--fr-disabled-surface);
+  color: var(--fr-disabled-ink);
+  border-color: var(--fr-disabled-surface);
+}
+
+.fr-button--ghost:disabled,
+.fr-button--ghost[aria-disabled="true"] {
+  background: transparent;
+}
+
+.fr-button--loading {
+  cursor: progress;
+}
+
+/* The label keeps its box while loading, so the button never resizes. */
+.fr-button--loading .fr-button__label {
+  opacity: 0.75;
+}
+
+.fr-button__icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.fr-button__icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.fr-button__spinner {
+  display: inline-flex;
+  flex: none;
+  animation: fr-spin 700ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-button__spinner {
+    animation-duration: 2s;
+  }
+}

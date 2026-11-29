@@ -1,0 +1,92 @@
+/* Switch — a rectangular track with a hard-edged thumb. No capsule. */
+
+.fr-switch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-1);
+}
+
+.fr-switch__row {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+}
+
+/* Keep the label visually after the track by default. */
+.fr-switch__row {
+  flex-direction: row;
+}
+
+.fr-switch__label {
+  font-size: var(--fr-text-body);
+  line-height: 1.5;
+  color: var(--fr-ink);
+  cursor: pointer;
+  user-select: none;
+  order: 2;
+}
+
+.fr-switch__label--start {
+  order: 0;
+}
+
+.fr-switch__row:has(.fr-switch__label--start) .fr-switch__input {
+  order: 1;
+}
+
+.fr-switch__input {
+  appearance: none;
+  -webkit-appearance: none;
+  order: 1;
+  flex: none;
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  background: var(--fr-surface-sunken);
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  cursor: pointer;
+  transition: background-color var(--fr-duration-base) var(--fr-ease);
+}
+
+.fr-switch__input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.25rem - 6px);
+  height: calc(1.25rem - 6px);
+  background: var(--fr-ink);
+  transition: transform var(--fr-duration-base) var(--fr-ease);
+}
+
+.fr-switch__input:checked {
+  background: var(--fr-accent-soft);
+  border-color: var(--fr-accent);
+}
+
+.fr-switch__input:checked::after {
+  background: var(--fr-accent);
+  transform: translateX(calc(2.25rem - 1.25rem));
+}
+
+.fr-switch__input:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+.fr-switch__input:disabled {
+  background: var(--fr-disabled-surface);
+  border-color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+}
+
+.fr-switch__input:disabled::after {
+  background: var(--fr-disabled-ink);
+}
+
+.fr-switch:has(.fr-switch__input:disabled) .fr-switch__label {
+  color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+}

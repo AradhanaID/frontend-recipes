@@ -1,0 +1,140 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  SelectBasic,
+  SelectSizes,
+  SelectStates,
+  SelectGrouped,
+} from "@/demos/select";
+
+export const metadata = {
+  title: "Select",
+};
+
+A native `<select>`, restyled. The platform picker, type-ahead, and keyboard behaviour are kept; only the chevron and the border are ours.
+
+This is a deliberate refusal. Reimplementing a select to style its dropdown is how libraries lose mobile pickers, `<optgroup>` support, and the ability to jump to an option by typing its first letters.
+
+## Copy source
+
+<CopySource components={["Select"]} />
+
+## Basic
+
+<Preview
+  label="With options, and with a placeholder"
+  code={`<Select
+  label="Framework"
+  defaultValue="react"
+  options={[
+    { value: "react", label: "React" },
+    { value: "vue", label: "Vue" },
+  ]}
+/>
+
+<Select
+  label="Plan"
+  placeholder="Choose a plan"
+  defaultValue=""
+  options={plans}
+/>`}
+>
+  <SelectBasic />
+</Preview>
+
+Options can be passed as data (`options`) or as children (`<option>`). Data is more convenient; children are necessary for `<optgroup>`.
+
+A `placeholder` renders a disabled, empty first option. Pair it with `defaultValue=""` so the placeholder actually shows.
+
+## Sizes
+
+<Preview
+  label="Three sizes, matching Button and Input"
+  code={`<Select size="sm" label="Small" options={options} />
+<Select size="md" label="Medium" options={options} />
+<Select size="lg" label="Large" options={options} />`}
+>
+  <SelectSizes />
+</Preview>
+
+## States
+
+<Preview
+  label="Error and disabled"
+  code={`<Select label="With an error" error="This framework is no longer supported." options={options} />
+<Select label="Disabled" disabled options={options} />`}
+>
+  <SelectStates />
+</Preview>
+
+An invalid select gets a red rule, `aria-invalid`, and the message in a `role="alert"` region — the same contract as `Input`.
+
+## Grouped options
+
+<Preview
+  label="Using optgroup"
+  code={`<Select label="Region" defaultValue="jkt">
+  <optgroup label="Asia Pacific">
+    <option value="jkt">Jakarta</option>
+    <option value="sin">Singapore</option>
+  </optgroup>
+  <optgroup label="Europe">
+    <option value="fra">Frankfurt</option>
+  </optgroup>
+</Select>`}
+>
+  <SelectGrouped />
+</Preview>
+
+Groups are announced as groups by screen readers and are visually separated in the native dropdown. This is only possible because the element is a real `<select>`.
+
+<Note title="Long lists">
+  A native select scales to hundreds of options with no work. If you need
+  search, you need a combobox — which is a different component, and not one this
+  library ships. A select with 400 options is a data problem, not a widget
+  problem.
+</Note>
+
+
+## Props
+
+<PropsTable
+  caption="Select props"
+  rows={[
+    { name: "label", type: "string", description: "Renders a label and wires htmlFor." },
+    { name: "options", type: "SelectOption[]", description: "Shorthand for children. Each entry is { value, label, disabled? }." },
+    { name: "placeholder", type: "string", description: "Renders a disabled empty option with this label. Pair with defaultValue=\"\"." },
+    { name: "hint", type: "string", description: "Help text below the control, linked with aria-describedby." },
+    { name: "error", type: "string", description: "Error text. Sets aria-invalid and renders in a role=alert region." },
+    { name: "optional", type: "boolean", defaultValue: "false", description: "Shows an Optional badge next to the label." },
+    { name: "size", type: "'sm' | 'md' | 'lg'", defaultValue: "md", description: "Control height, shared with Button and Input." },
+  ]}
+/>
+
+All other props forward to the underlying `<select>`.
+
+## Accessibility
+
+- The native `<select>` keeps type-ahead, arrow-key selection, Escape-to-cancel on Windows, and the platform's mobile picker.
+- `label` renders a real `<label htmlFor>`; `aria-describedby` links hint and error.
+- The chevron is a decorative `aria-hidden` span; it is not an icon font and does not participate in the accessible name.
+- `appearance: none` removes the native arrow but not the native behaviour.
+- A disabled `<option>` is announced as unavailable by all major screen readers.
+
+<Note title="Do not hide the label" tone="warn">
+  If a design calls for a select with no visible label, pass `hideLabel` rather
+  than omitting `label`. A selected value is not a name — "React" as the only
+  text in a list of controls tells a screen reader nothing about what is being
+  chosen.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Use a native select up to a few dozen options.</Do>
+  <Dont>Reimplement a select to change the dropdown's appearance. You will lose more than you gain.</Dont>
+  <Do>Use `placeholder` plus `defaultValue=""` when there is no sensible default.</Do>
+  <Dont>Use a select for two mutually exclusive options. Use radios.</Dont>
+</DoDont>

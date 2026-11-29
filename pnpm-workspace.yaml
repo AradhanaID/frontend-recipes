@@ -1,0 +1,9 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm 10 blocks lifecycle scripts by default. These are the only packages
+# whose build scripts this workspace actually needs.
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

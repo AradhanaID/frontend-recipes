@@ -1,0 +1,46 @@
+/* Select — native element, custom chevron, square corners. */
+
+.wrap {
+  position: relative;
+  display: block;
+}
+
+.select {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+.sizeSm {
+  min-height: var(--fr-control-sm);
+  padding-top: var(--fr-space-1);
+  padding-bottom: var(--fr-space-1);
+  font-size: var(--fr-text-small);
+}
+
+.sizeLg {
+  min-height: var(--fr-control-lg);
+  padding-top: var(--fr-space-3);
+  padding-bottom: var(--fr-space-3);
+  font-size: 1rem;
+}
+
+.select:disabled {
+  cursor: not-allowed;
+}
+
+/* The chevron is a hard square glyph, aligned to the rule, not a soft arrow. */
+.chevron {
+  position: absolute;
+  top: 50%;
+  right: var(--fr-space-3);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--fr-ink);
+  pointer-events: none;
+}

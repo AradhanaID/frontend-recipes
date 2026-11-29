@@ -1,0 +1,91 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  SwitchBasic,
+  SwitchLabelStart,
+  SwitchStates,
+} from "@/demos/switch";
+
+export const metadata = {
+  title: "Switch",
+};
+
+An on/off toggle for settings that apply immediately. Built on a checkbox, announced as a switch.
+
+The track is a rectangle with a hard-edged thumb — not a capsule. A pill-shaped switch is the single most common rounded element in modern UI, which is exactly why it does not belong here.
+
+## Copy source
+
+<CopySource components={["Switch"]} />
+
+## Basic
+
+<Preview
+  label="Labelled switches with a hint"
+  code={`<Switch id="notify" label="Email notifications" hint="Sent to your account address." />
+<Switch id="dark" label="Dark mode" />`}
+>
+  <SwitchBasic />
+</Preview>
+
+## Label before the track
+
+<Preview
+  label="labelPosition start, for a settings row"
+  code={`<Switch id="public" label="Allow public access" labelPosition="start" defaultChecked />`}
+>
+  <SwitchLabelStart />
+</Preview>
+
+Useful for a settings row where the label should lead and the toggle should sit at the end of the line.
+
+## States
+
+<Preview
+  label="Off, on, and disabled"
+  code={`<Switch id="a" label="Off" />
+<Switch id="b" label="On" defaultChecked />
+<Switch id="c" label="Disabled and off" disabled />
+<Switch id="d" label="Disabled and on" disabled defaultChecked />`}
+>
+  <SwitchStates />
+</Preview>
+
+
+## Props
+
+<PropsTable
+  caption="Switch props"
+  rows={[
+    { name: "label", type: "string", description: "Rendered beside the track and associated by id." },
+    { name: "id", type: "string", description: "Required with label — the association is by id." },
+    { name: "hint", type: "string", description: "Help text below the row, linked with aria-describedby." },
+    { name: "labelPosition", type: "'start' | 'end'", defaultValue: "end", description: "Puts the label before or after the track." },
+  ]}
+/>
+
+All other props forward to the underlying `<input type="checkbox">`.
+
+## Accessibility
+
+- Rendered as `<input type="checkbox" role="switch">`, so it is announced as a switch with an on/off state rather than as checked/unchecked.
+- Space bar toggles it; it is focusable by Tab and participates in form submission, because it is a real checkbox.
+- The thumb has no transition when the user prefers reduced motion — the `--fr-duration-base` token goes to `0ms` under `prefers-reduced-motion`.
+- Disabled state dims both the track and the label, and sets the native `disabled` attribute rather than a pointer-events trick.
+
+<Note title="Switch versus checkbox" tone="warn">
+  A switch implies the change takes effect immediately. A checkbox implies it
+  takes effect when the form is saved. Using a switch on a form that needs a
+  Save button misleads the user about when work happens.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Use a switch for a setting that saves the moment it changes.</Do>
+  <Dont>Use a switch inside a form that requires a submit button. Use a checkbox.</Dont>
+  <Do>Keep the label short — a setting name, not a sentence.</Do>
+  <Dont>Use a switch for a destructive action. Toggle-to-delete is a trap.</Dont>
+</DoDont>

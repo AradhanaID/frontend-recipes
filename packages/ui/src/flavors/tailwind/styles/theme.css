@@ -1,0 +1,94 @@
+/* Tailwind 4 is configured in CSS, so this file is the whole configuration:
+   `@theme` gives the --fr-* tokens Tailwind names, and `@source` points Tailwind
+   at the copied component files. tokens.css stays the place to override a value. */
+
+/* Components call --fr-* properties directly for the values Tailwind has no
+   namespace for (the focus ring, the hard shadow), so the tokens travel too. */
+@import "./tokens.css" layer(base);
+
+/* Swap this for your own component folder if you did not put it at ui/. */
+@source "../components";
+
+@theme {
+  /* Surfaces */
+  --color-paper: var(--fr-paper);
+  --color-surface: var(--fr-surface);
+  --color-sunken: var(--fr-surface-sunken);
+
+  /* Ink */
+  --color-ink: var(--fr-ink);
+  --color-muted: var(--fr-ink-muted);
+  --color-subtle: var(--fr-ink-subtle);
+
+  /* Rules */
+  --color-rule: var(--fr-rule);
+  --color-rule-soft: var(--fr-rule-soft);
+
+  /* Accent */
+  --color-accent: var(--fr-accent);
+  --color-accent-ink: var(--fr-accent-ink);
+  --color-accent-soft: var(--fr-accent-soft);
+  --color-accent-hover: var(--fr-accent-hover);
+
+  /* Status */
+  --color-danger: var(--fr-danger);
+  --color-danger-ink: var(--fr-danger-ink);
+  --color-danger-soft: var(--fr-danger-soft);
+  --color-success: var(--fr-success);
+  --color-success-soft: var(--fr-success-soft);
+  --color-warning: var(--fr-warning);
+  --color-warning-soft: var(--fr-warning-soft);
+
+  /* Disabled */
+  --color-disabled: var(--fr-disabled-surface);
+  --color-disabled-ink: var(--fr-disabled-ink);
+
+  /* Spacing: the 4px scale, named so `gap-2` is --fr-space-2. Tailwind already
+     has these names; they are restated so the scale is visibly the library's. */
+  --spacing-0: var(--fr-space-0);
+  --spacing-1: var(--fr-space-1);
+  --spacing-2: var(--fr-space-2);
+  --spacing-3: var(--fr-space-3);
+  --spacing-4: var(--fr-space-4);
+  --spacing-5: var(--fr-space-5);
+  --spacing-6: var(--fr-space-6);
+  --spacing-7: var(--fr-space-7);
+  --spacing-8: var(--fr-space-8);
+  --spacing-9: var(--fr-space-9);
+
+  /* Type */
+  --font-sans: var(--fr-font-sans);
+  --font-mono: var(--fr-font-mono);
+  --text-nano: 0.625rem;
+  --text-micro: var(--fr-text-micro);
+  --text-small: var(--fr-text-small);
+  --text-body: var(--fr-text-body);
+  --text-h3: var(--fr-text-h3);
+  --text-h2: var(--fr-text-h2);
+  --text-h1: var(--fr-text-h1);
+  --text-display: var(--fr-text-display);
+
+  --leading-body: var(--fr-leading-body);
+  --leading-heading: var(--fr-leading-heading);
+  --leading-display: var(--fr-leading-display);
+
+  --tracking-micro: var(--fr-tracking-micro);
+  --tracking-display: var(--fr-tracking-display);
+
+  /* Control heights, usable as h-control-md */
+  --spacing-control-sm: var(--fr-control-sm);
+  --spacing-control-md: var(--fr-control-md);
+  --spacing-control-lg: var(--fr-control-lg);
+
+  /* Reading measure, usable as max-w-measure */
+  --container-measure: var(--fr-measure);
+
+  /* The library's one shadow has no blur. */
+  --shadow-hard: var(--fr-shadow-hard);
+  --shadow-hard-sm: var(--fr-shadow-hard-sm);
+
+  /* The square, everywhere, by construction. */
+  --radius-none: var(--fr-radius);
+
+  --ease-fr: var(--fr-ease);
+}

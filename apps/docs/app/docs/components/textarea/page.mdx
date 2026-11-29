@@ -1,0 +1,101 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  TextareaBasic,
+  TextareaWithCount,
+  TextareaStates,
+} from "@/demos/textarea";
+
+export const metadata = {
+  title: "Textarea",
+};
+
+A multi-line text input. Same label, hint, error, and ARIA wiring as `Input`, with two additions: vertical-only resizing and an optional character counter.
+
+## Copy source
+
+<CopySource components={["Textarea"]} />
+
+## Basic
+
+<Preview
+  label="A textarea with a hint"
+  code={`<Textarea
+  label="Description"
+  placeholder="What does this recipe do?"
+  hint="Plain text. Markdown is not rendered."
+/>`}
+>
+  <TextareaBasic />
+</Preview>
+
+Resizing is constrained to the vertical axis. A horizontally resizable textarea will break out of the column it was placed in, and the layout will never be the same again.
+
+## With a character counter
+
+<Preview
+  label="A maximum length and a live count"
+  code={`<Textarea
+  label="Release notes"
+  maxLength={280}
+  showCount
+  hint="Visible to everyone in the workspace."
+/>`}
+>
+  <TextareaWithCount />
+</Preview>
+
+`showCount` requires `maxLength`. The counter is `aria-hidden` and mono-spaced with tabular figures, so it does not jitter as the count changes — and it does not interrupt a screen reader on every keystroke.
+
+<Note title="The counter is not the constraint" tone="warn">
+  The real limit is `maxLength`, enforced by the browser. The counter is an aid.
+  If you need to *validate* length rather than block input, use `error` with your
+  own check instead of `maxLength`.
+</Note>
+
+## States
+
+<Preview
+  label="Error and disabled"
+  code={`<Textarea label="With an error" error="Release notes are required." />
+<Textarea label="Disabled" disabled defaultValue="Archived release." />`}
+>
+  <TextareaStates />
+</Preview>
+
+
+## Props
+
+<PropsTable
+  caption="Textarea props"
+  rows={[
+    { name: "label", type: "string", description: "Renders a label and wires htmlFor." },
+    { name: "hint", type: "string", description: "Help text below the control, linked with aria-describedby." },
+    { name: "error", type: "string", description: "Error text. Sets aria-invalid and renders in a role=alert region." },
+    { name: "optional", type: "boolean", defaultValue: "false", description: "Shows an Optional badge next to the label." },
+    { name: "showCount", type: "boolean", defaultValue: "false", description: "Renders a character counter. Requires maxLength." },
+    { name: "maxLength", type: "number", description: "Native maximum length, enforced by the browser." },
+    { name: "required", type: "boolean", defaultValue: "false", description: "Shows an asterisk and sets aria-required." },
+  ]}
+/>
+
+All other props forward to the underlying `<textarea>`.
+
+## Accessibility
+
+- A real `<label htmlFor>` is rendered from `label`.
+- Hint and error are connected with `aria-describedby` using a `useId` generated id.
+- The character counter is `aria-hidden`, so it is not announced repeatedly while typing.
+- The error region uses `role="alert"`.
+- Native resize handles remain available in both axes' affordance — only the horizontal axis is disabled via `resize: vertical`.
+
+## Do and don't
+
+<DoDont>
+  <Do>Give a textarea a starting height that fits the expected content — three to five lines.</Do>
+  <Dont>Use a textarea for a single short value. Use `Input`.</Dont>
+  <Do>Show the count when a limit matters to the user.</Do>
+  <Dont>Validate length on every keystroke if you are using maxLength — the browser already blocks it.</Dont>
+</DoDont>

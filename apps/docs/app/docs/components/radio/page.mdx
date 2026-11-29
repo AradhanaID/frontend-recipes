@@ -1,0 +1,123 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  RadioBasic,
+  RadioHorizontal,
+  RadioStates,
+} from "@/demos/radio";
+
+export const metadata = {
+  title: "Radio",
+};
+
+`Radio` and `RadioGroup`. One selection from a set — and the option set should be small enough to see all at once.
+
+A radio is a hard square that fills with a square dot when selected, rather than a circle. It is the most visibly unusual decision in the library, and it is intentional: a round radio in a system with no other curve reads as a leftover from a different design.
+
+## Copy source
+
+<CopySource components={["Radio"]} />
+
+## Basic
+
+<Preview
+  label="A radio group with per-option hints"
+  code={`const [value, setValue] = useState("team");
+
+<RadioGroup label="Plan" value={value} onValueChange={setValue}>
+  <Radio value="free" label="Free" hint="One workspace" />
+  <Radio value="team" label="Team" hint="Unlimited workspaces" />
+  <Radio value="scale" label="Scale" hint="SSO and audit logs" />
+</RadioGroup>`}
+>
+  <RadioBasic />
+</Preview>
+
+`RadioGroup` owns the shared `name` and the controlled/uncontrolled value. You do not pass `name` to the individual radios — pass it once to the group, or let it generate one.
+
+## Horizontal
+
+<Preview
+  label="A short, inline group"
+  code={`<RadioGroup label="Billing period" direction="horizontal" value={v} onValueChange={setV}>
+  <Radio value="monthly" label="Monthly" />
+  <Radio value="yearly" label="Yearly" hint="Save 20%" />
+</RadioGroup>`}
+>
+  <RadioHorizontal />
+</Preview>
+
+Horizontal layout works for two or three short options. Beyond that the options stop reading as a set.
+
+## States
+
+<Preview
+  label="Disabled group and error"
+  code={`<RadioGroup label="Disabled group" defaultValue="a" disabled>
+  <Radio value="a" label="Option A" />
+</RadioGroup>
+
+<RadioGroup label="With an error" error="Choose a shipping method.">
+  <Radio value="a" label="Standard" />
+</RadioGroup>`}
+>
+  <RadioStates />
+</Preview>
+
+Disabling the group disables every radio inside it, because `disabled` is set on the `<fieldset>`. That is one of the reasons the group renders a fieldset rather than a div.
+
+
+## Props
+
+### RadioGroup
+
+<PropsTable
+  caption="RadioGroup props"
+  rows={[
+    { name: "label", type: "string", description: "Rendered as the fieldset legend." },
+    { name: "value", type: "string", description: "Controlled value. Omit to use defaultValue." },
+    { name: "defaultValue", type: "string", defaultValue: "''", description: "Initial value when uncontrolled." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called with the newly selected value." },
+    { name: "name", type: "string", description: "Shared radio name. Generated if omitted." },
+    { name: "disabled", type: "boolean", defaultValue: "false", description: "Disables the fieldset, and every radio in it." },
+    { name: "direction", type: "'vertical' | 'horizontal'", defaultValue: "vertical", description: "Layout of the options." },
+    { name: "hint", type: "string", description: "Help text beneath the legend." },
+    { name: "error", type: "string", description: "Error text, rendered in a role=alert region." },
+  ]}
+/>
+
+### Radio
+
+<PropsTable
+  caption="Radio props"
+  rows={[
+    { name: "value", type: "string", required: true, description: "The value this option represents." },
+    { name: "label", type: "string", required: true, description: "Visible label for the option." },
+    { name: "hint", type: "string", description: "Secondary line under the label, per option." },
+    { name: "disabled", type: "boolean", description: "Overrides the group's disabled state for this option." },
+  ]}
+/>
+
+## Accessibility
+
+- The group is a `<fieldset>` with a `<legend>`, so the question is announced with each option. This is why `label` is on the group, not repeated on every radio.
+- Radios share a `name`, so the browser gives you arrow-key navigation within the group and roving focus — none of which is reimplemented here.
+- Disabling the group sets `disabled` on the fieldset, which correctly disables all children at the platform level.
+- The visual is `appearance: none`, but selection is real: the value submits with the form, and assistive technology reports "selected".
+- Focus is the standard 2px accent ring.
+
+<Note title="Small sets only" tone="warn">
+  Radios are for about two to seven options. Beyond that, the user has to read
+  everything to make a choice, and a `Select` becomes the better tool.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Use radios when all options should be visible for comparison.</Do>
+  <Dont>Use radios for more than a handful of options.</Dont>
+  <Do>Put the group label on the group, once.</Do>
+  <Dont>Use a radio for an on/off toggle. Use `Switch` or a single `Checkbox`.</Dont>
+</DoDont>

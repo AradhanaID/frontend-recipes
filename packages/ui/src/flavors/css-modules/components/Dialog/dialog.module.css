@@ -1,0 +1,132 @@
+/* Dialog — a square panel on a hard scrim, lifted by an offset shadow. */
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  display: grid;
+  place-items: center;
+  padding: var(--fr-space-4);
+  overflow-y: auto;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--fr-ink) 55%, transparent);
+  animation: fade var(--fr-duration-base) var(--fr-ease);
+}
+
+.dialog {
+  position: relative;
+  width: 100%;
+  max-height: calc(100vh - var(--fr-space-7));
+  display: flex;
+  flex-direction: column;
+  background: var(--fr-surface);
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  box-shadow: var(--fr-shadow-hard);
+  animation: dialogIn var(--fr-duration-base) var(--fr-ease);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}
+
+.sizeSm {
+  max-width: 24rem;
+}
+
+.sizeMd {
+  max-width: 34rem;
+}
+
+.sizeLg {
+  max-width: 52rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fr-space-4);
+  padding: var(--fr-space-4);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+}
+
+.heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--fr-text-h3);
+  font-weight: var(--fr-weight-semibold);
+  line-height: 1.2;
+}
+
+.description {
+  margin-top: var(--fr-space-1);
+  font-size: var(--fr-text-small);
+  color: var(--fr-ink-muted);
+  line-height: 1.45;
+}
+
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background: transparent;
+  border: var(--fr-rule-width) solid transparent;
+  border-radius: var(--fr-radius);
+  color: var(--fr-ink-muted);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--fr-surface-sunken);
+  color: var(--fr-ink);
+  border-color: var(--fr-rule-soft);
+}
+
+.body {
+  padding: var(--fr-space-4);
+  overflow-y: auto;
+  flex: 1 1 auto;
+  font-size: var(--fr-text-body);
+  color: var(--fr-ink-muted);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--fr-space-2);
+  padding: var(--fr-space-3) var(--fr-space-4);
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  background: var(--fr-surface-sunken);
+}

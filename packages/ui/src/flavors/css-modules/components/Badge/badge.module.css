@@ -1,0 +1,64 @@
+/* Badge — a ruled rectangle. Never a pill. */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  border: var(--fr-rule-width) solid currentColor;
+  border-radius: var(--fr-radius);
+  font-size: var(--fr-text-micro);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: var(--fr-tracking-micro);
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sizeSm {
+  padding: 0.0625rem 0.3125rem;
+  font-size: 0.625rem;
+}
+
+.sizeMd {
+  padding: 0.125rem 0.375rem;
+}
+
+.dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: none;
+  background: currentColor;
+}
+
+/* Tones use a soft fill with a solid rule in the same hue. */
+
+.toneNeutral {
+  background: var(--fr-surface-sunken);
+  border-color: var(--fr-rule-soft);
+  color: var(--fr-ink-muted);
+}
+
+.toneAccent {
+  background: var(--fr-accent-soft);
+  border-color: var(--fr-accent);
+  color: var(--fr-accent);
+}
+
+.toneSuccess {
+  background: var(--fr-success-soft);
+  border-color: var(--fr-success);
+  color: var(--fr-success);
+}
+
+.toneWarning {
+  background: var(--fr-warning-soft);
+  border-color: var(--fr-warning);
+  color: var(--fr-warning);
+}
+
+.toneDanger {
+  background: var(--fr-danger-soft);
+  border-color: var(--fr-danger);
+  color: var(--fr-danger);
+}

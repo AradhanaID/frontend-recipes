@@ -1,0 +1,89 @@
+/* Switch — a rectangular track with a hard-edged thumb. No capsule. */
+
+.switch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-1);
+}
+
+/* Keep the label visually after the track by default. */
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--fr-space-2);
+}
+
+.label {
+  font-size: var(--fr-text-body);
+  line-height: 1.5;
+  color: var(--fr-ink);
+  cursor: pointer;
+  user-select: none;
+  order: 2;
+}
+
+.labelStart {
+  order: 0;
+}
+
+.row:has(.labelStart) .input {
+  order: 1;
+}
+
+.input {
+  appearance: none;
+  -webkit-appearance: none;
+  order: 1;
+  flex: none;
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  margin: 0;
+  background: var(--fr-surface-sunken);
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  cursor: pointer;
+  transition: background-color var(--fr-duration-base) var(--fr-ease);
+}
+
+.input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.25rem - 6px);
+  height: calc(1.25rem - 6px);
+  background: var(--fr-ink);
+  transition: transform var(--fr-duration-base) var(--fr-ease);
+}
+
+.input:checked {
+  background: var(--fr-accent-soft);
+  border-color: var(--fr-accent);
+}
+
+.input:checked::after {
+  background: var(--fr-accent);
+  transform: translateX(calc(2.25rem - 1.25rem));
+}
+
+.input:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+.input:disabled {
+  background: var(--fr-disabled-surface);
+  border-color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+}
+
+.input:disabled::after {
+  background: var(--fr-disabled-ink);
+}
+
+.switch:has(.input:disabled) .label {
+  color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+}

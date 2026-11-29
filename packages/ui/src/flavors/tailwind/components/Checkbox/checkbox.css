@@ -1,0 +1,18 @@
+/* Both marks are generated content on a pseudo-element, which utilities cannot
+   reach. Every other declaration on this control is a utility in Checkbox.tsx. */
+
+.fr-checkbox:checked::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.25rem;
+  border-left: 2px solid var(--fr-paper);
+  border-bottom: 2px solid var(--fr-paper);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.fr-checkbox:indeterminate::after {
+  content: "";
+  width: 0.5rem;
+  height: 2px;
+  background: var(--fr-paper);
+}

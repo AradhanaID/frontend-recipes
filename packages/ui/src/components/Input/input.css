@@ -1,0 +1,64 @@
+/* Input — shares .fr-control with Select and Textarea. */
+
+.fr-input {
+  display: block;
+}
+
+.fr-input--sm {
+  min-height: var(--fr-control-sm);
+  padding: var(--fr-space-1) var(--fr-space-2);
+  font-size: var(--fr-text-small);
+}
+
+.fr-input--lg {
+  min-height: var(--fr-control-lg);
+  padding: var(--fr-space-3) var(--fr-space-4);
+  font-size: 1rem;
+}
+
+.fr-input__wrap {
+  position: relative;
+  display: block;
+}
+
+.fr-input__wrap > .fr-input {
+  width: 100%;
+}
+
+.fr-input--has-start {
+  padding-left: 2.25rem;
+}
+
+.fr-input--has-end {
+  padding-right: 2.25rem;
+}
+
+.fr-input__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--fr-ink-subtle);
+  pointer-events: none;
+}
+
+.fr-input__icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.fr-input__icon--start {
+  left: var(--fr-space-3);
+}
+
+.fr-input__icon--end {
+  right: var(--fr-space-3);
+}
+
+/* Required marker next to a field label */
+.fr-field__required {
+  color: var(--fr-danger);
+  font-weight: var(--fr-weight-bold);
+  line-height: 1;
+}

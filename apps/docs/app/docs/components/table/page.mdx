@@ -1,0 +1,129 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  TableBasic,
+  TableSticky,
+  TableSelected,
+} from "@/demos/table";
+
+export const metadata = {
+  title: "Table",
+};
+
+A ruled data table. Compound: `Table` with `Head`, `Body`, `Row`, `HeaderCell`, `Cell`, and `Caption`, rendered on semantic table elements.
+
+Cells share collapsed 1px rules and headers are uppercase micro-labels, so a table reads as a technical drawing rather than a spreadsheet.
+
+## Copy source
+
+<CopySource components={["Table"]} />
+
+## Basic
+
+<Preview
+  label="A table with a status column"
+  code={`<Table>
+  <Table.Caption>Component usage across the workspace</Table.Caption>
+  <Table.Head>
+    <Table.Row>
+      <Table.HeaderCell>ID</Table.HeaderCell>
+      <Table.HeaderCell>Recipe</Table.HeaderCell>
+      <Table.HeaderCell>Status</Table.HeaderCell>
+      <Table.HeaderCell numeric>Uses</Table.HeaderCell>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>FR-104</Table.Cell>
+      <Table.Cell>Button</Table.Cell>
+      <Table.Cell><Badge size="sm" tone="success" dot>Stable</Badge></Table.Cell>
+      <Table.Cell numeric>412</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>`}
+>
+  <TableBasic />
+</Preview>
+
+`numeric` right-aligns a cell and switches it to tabular figures, so digits line up down the column. Use it for every number that will be compared.
+
+## Sticky header
+
+<Preview
+  label="A scrolling body with a pinned header"
+  code={`<Table stickyHeader scrollable>
+  <Table.Head>…</Table.Head>
+  <Table.Body>…</Table.Body>
+</Table>`}
+>
+  <TableSticky />
+</Preview>
+
+`scrollable` wraps the table in a square, horizontally scrollable frame. `stickyHeader` pins the header row to the top of its scroll container — note that this requires the *container* to scroll, so give the wrapper a `maxHeight`.
+
+## Selected rows
+
+<Preview
+  label="A selected row"
+  code={`<Table.Row selected>…</Table.Row>`}
+>
+  <TableSelected />
+</Preview>
+
+`selected` applies the accent-soft background and sets `aria-selected`. Use it when rows correspond to rows in a second view — a master/detail layout.
+
+
+## Props
+
+<PropsTable
+  caption="Table props"
+  rows={[
+    { name: "stickyHeader", type: "boolean", defaultValue: "false", description: "Pins the header row within a scrolling container." },
+    { name: "scrollable", type: "boolean", defaultValue: "false", description: "Wraps the table in a horizontally scrollable frame." },
+    { name: "numeric", type: "boolean", defaultValue: "false", description: "Present on the type but applied per cell via HeaderCell/Cell numeric." },
+  ]}
+/>
+
+### Table.Row
+
+<PropsTable
+  caption="Table.Row props"
+  rows={[
+    { name: "selected", type: "boolean", defaultValue: "false", description: "Highlights the row and sets aria-selected." },
+  ]}
+/>
+
+### Table.Cell / Table.HeaderCell
+
+<PropsTable
+  caption="Cell props"
+  rows={[
+    { name: "numeric", type: "boolean", defaultValue: "false", description: "Right-aligns and uses tabular figures." },
+    { name: "scope", type: "'col' | 'row'", defaultValue: "col", description: "HeaderCell only. Use row for a row header." },
+  ]}
+/>
+
+## Accessibility
+
+- Semantic elements throughout: `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`, `<caption>`. No ARIA roles are required or applied for structure — the browser supplies the table semantics.
+- `Table.HeaderCell` sets `scope="col"` by default, which is what lets a screen reader associate a cell with its column header.
+- `Table.Caption` is the accessible name for the table. Pass a caption even if you hide it visually — an unnamed table is announced as "table" with no context.
+- Hover highlighting is decorative only; no information is conveyed by hover.
+- The sticky header maintains a solid background so rows do not show through it as they scroll.
+
+<Note title="Keep the caption" tone="warn">
+  The caption in every example above is visible. If a design cannot accommodate
+  it, keep it and hide it with `fr-visually-hidden` rather than removing it — a
+  table with no accessible name is a navigation dead end.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Use `numeric` on every comparable number column.</Do>
+  <Dont>Use a table for page layout. Use CSS grid.</Dont>
+  <Do>Keep headers to two or three words.</Do>
+  <Dont>Put interactive controls in every cell. It makes the table unreachable by keyboard.</Dont>
+</DoDont>

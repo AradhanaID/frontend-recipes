@@ -1,0 +1,128 @@
+/* Tabs — an underlined ruled strip. The active tab is marked by a 2px ink
+   bar that sits exactly on the list's bottom rule. */
+
+.fr-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fr-tabs__list {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fr-tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.fr-tabs--vertical {
+  flex-direction: row;
+  gap: var(--fr-space-5);
+}
+
+.fr-tabs--vertical > .fr-tabs__list {
+  flex-direction: column;
+  border-bottom: 0;
+  border-right: var(--fr-rule-width) solid var(--fr-rule-soft);
+  overflow: visible;
+  flex: none;
+}
+
+.fr-tabs__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  padding: var(--fr-space-3) var(--fr-space-4);
+  margin-bottom: -1px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--fr-ink-muted);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--fr-duration-fast) var(--fr-ease),
+    border-color var(--fr-duration-fast) var(--fr-ease),
+    background-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.fr-tabs__trigger:hover:not(:disabled) {
+  color: var(--fr-ink);
+  background: var(--fr-surface-sunken);
+}
+
+.fr-tabs__trigger:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: calc(var(--fr-focus-offset) * -1);
+  z-index: 1;
+}
+
+.fr-tabs__trigger[aria-selected="true"] {
+  color: var(--fr-ink);
+  border-bottom-color: var(--fr-ink);
+}
+
+.fr-tabs__trigger:disabled {
+  color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+}
+
+.fr-tabs--vertical .fr-tabs__trigger {
+  justify-content: space-between;
+  margin-bottom: 0;
+  margin-right: -1px;
+  border-bottom: 0;
+  border-right: 2px solid transparent;
+  text-align: left;
+}
+
+.fr-tabs--vertical .fr-tabs__trigger[aria-selected="true"] {
+  border-right-color: var(--fr-ink);
+  background: var(--fr-surface-sunken);
+}
+
+/* A square counter, not a rounded pill. */
+.fr-tabs__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.125rem;
+  padding: 0 0.25rem;
+  background: var(--fr-surface-sunken);
+  border: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-radius: var(--fr-radius);
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  font-weight: var(--fr-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--fr-ink-muted);
+}
+
+.fr-tabs__trigger[aria-selected="true"] .fr-tabs__count {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+.fr-tabs__panel {
+  padding-top: var(--fr-space-5);
+  min-width: 0;
+}
+
+.fr-tabs__panel:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-space-1);
+}
+
+.fr-tabs--vertical > .fr-tabs__panel {
+  padding-top: 0;
+}

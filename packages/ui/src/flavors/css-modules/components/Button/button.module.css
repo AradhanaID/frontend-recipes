@@ -1,0 +1,173 @@
+/* Button — square, ruled, and flat. The only motion is a colour change. */
+
+.button {
+  --button-height: var(--fr-control-md);
+  --button-pad: var(--fr-space-4);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fr-space-2);
+  min-height: var(--button-height);
+  padding: 0 var(--button-pad);
+  border: var(--fr-rule-width) solid transparent;
+  border-radius: var(--fr-radius);
+  font-family: var(--fr-font-sans);
+  font-size: var(--fr-text-body);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: -0.005em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--fr-duration-fast) var(--fr-ease),
+    color var(--fr-duration-fast) var(--fr-ease),
+    border-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.button:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+/* The primary button is filled with the accent, so a ring in the same colour
+   would be invisible against its own edge. Focus marks it in ink instead. */
+.variantPrimary:focus-visible,
+.variantDanger:focus-visible {
+  outline-color: var(--fr-ink);
+}
+
+/* Sizes */
+
+.sizeSm {
+  --button-height: var(--fr-control-sm);
+  --button-pad: var(--fr-space-3);
+  font-size: var(--fr-text-small);
+}
+
+.sizeLg {
+  --button-height: var(--fr-control-lg);
+  --button-pad: var(--fr-space-5);
+  font-size: 1rem;
+}
+
+.full {
+  width: 100%;
+}
+
+/* Variants: primary is the strongest call to action, secondary the workhorse,
+   ghost has no chrome until hovered, danger is for destructive confirmation. */
+
+.variantPrimary {
+  background: var(--fr-accent);
+  color: var(--fr-accent-ink);
+  border-color: var(--fr-accent);
+}
+
+.variantPrimary:hover:not(:disabled) {
+  background: var(--fr-accent-hover);
+  border-color: var(--fr-accent-hover);
+}
+
+.variantPrimary:active:not(:disabled) {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+.variantSecondary {
+  background: var(--fr-surface);
+  color: var(--fr-ink);
+  border-color: var(--fr-rule);
+}
+
+.variantSecondary:hover:not(:disabled) {
+  background: var(--fr-surface-sunken);
+}
+
+.variantSecondary:active:not(:disabled) {
+  background: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+.variantGhost {
+  background: transparent;
+  color: var(--fr-ink);
+  border-color: transparent;
+}
+
+.variantGhost:hover:not(:disabled) {
+  background: var(--fr-surface-sunken);
+}
+
+.variantGhost:active:not(:disabled) {
+  background: var(--fr-rule-soft);
+}
+
+.variantDanger {
+  background: var(--fr-danger);
+  color: var(--fr-danger-ink);
+  border-color: var(--fr-danger);
+}
+
+.variantDanger:hover:not(:disabled) {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+/* Disabled and loading */
+
+.button:disabled,
+.button[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: var(--fr-disabled-surface);
+  color: var(--fr-disabled-ink);
+  border-color: var(--fr-disabled-surface);
+}
+
+.variantGhost:disabled,
+.variantGhost[aria-disabled="true"] {
+  background: transparent;
+}
+
+.loading {
+  cursor: progress;
+}
+
+/* The label keeps its box while loading, so the button never resizes. */
+.loading .label {
+  opacity: 0.75;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.spinner {
+  display: inline-flex;
+  flex: none;
+  animation: fr-spin 700ms linear infinite;
+}
+
+@keyframes fr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,109 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  CheckboxBasic,
+  CheckboxStates,
+  CheckboxIndeterminate,
+} from "@/demos/checkbox";
+
+export const metadata = {
+  title: "Checkbox",
+};
+
+A checkbox built on a real `<input type="checkbox">`. The visual is replaced — a 16px square that fills with ink — but the checked state, form participation, focus behaviour, and space-bar activation are the browser's.
+
+## Copy source
+
+<CopySource components={["Checkbox"]} />
+
+## Basic
+
+<Preview
+  label="With and without a hint"
+  code={`<Checkbox id="updates" label="Send me product updates" />
+<Checkbox
+  id="analytics"
+  label="Include usage analytics"
+  hint="Anonymous, and never shared."
+/>`}
+>
+  <CheckboxBasic />
+</Preview>
+
+`id` is required when you pass `label`, because a checkbox is not a wrapper element — the label is associated by id, not by nesting. That is what makes the hit target the whole label rather than the 16px box.
+
+## States
+
+<Preview
+  label="Unchecked, checked, disabled, error"
+  code={`<Checkbox id="a" label="Unchecked" />
+<Checkbox id="b" label="Checked" defaultChecked />
+<Checkbox id="c" label="Disabled" disabled />
+<Checkbox id="d" label="Disabled and checked" disabled defaultChecked />
+<Checkbox id="e" label="With an error" error="You must accept before continuing." />`}
+>
+  <CheckboxStates />
+</Preview>
+
+## Indeterminate
+
+<Preview
+  label="A parent checkbox with partial selection"
+  code={`const [selected, setSelected] = useState<string[]>(["Buttons"]);
+const allChecked = selected.length === children.length;
+const someChecked = selected.length > 0 && !allChecked;
+
+<Checkbox
+  id="cb-parent"
+  label="All recipes"
+  checked={allChecked}
+  ref={(node) => { if (node) node.indeterminate = someChecked; }}
+  onChange={(event) => setSelected(event.target.checked ? [...children] : [])}
+/>`}
+>
+  <CheckboxIndeterminate />
+</Preview>
+
+`indeterminate` is not an attribute and not a prop — it is a DOM property. Set it through a ref. The component does not abstract it, because doing so would need to mirror a browser state that cannot be read from HTML, and the ref is only one line.
+
+Note that the indeterminate state requires `aria-checked="mixed"` to be announced. React sets the property but not the attribute, so if you need screen-reader announcement of the mixed state, add it:
+
+```tsx
+aria-checked={someChecked ? "mixed" : undefined}
+```
+
+
+## Props
+
+<PropsTable
+  caption="Checkbox props"
+  rows={[
+    { name: "label", type: "string", description: "Rendered beside the box and associated by id." },
+    { name: "id", type: "string", description: "Required with label — the association is by id, not nesting." },
+    { name: "hint", type: "string", description: "Help text below the row." },
+    { name: "error", type: "string", description: "Error text. Sets aria-invalid and renders a role=alert message." },
+    { name: "inline", type: "boolean", defaultValue: "true", description: "Label beside the box. Set false to stack the label above it." },
+  ]}
+/>
+
+All other props forward to the underlying `<input type="checkbox">`.
+
+## Accessibility
+
+- A real checkbox: space bar toggles it, it is focusable by Tab, and it participates in form submission.
+- The label is associated by `htmlFor`/`id`, so clicking the text toggles the box.
+- Focus is a 2px accent ring, square, at 2px offset. Because the input is `appearance: none`, the ring is ours — and it must stay visible.
+- The tick is drawn in CSS, not an icon font, so it inherits the ink/paper contrast in both themes.
+- `error` sets `aria-invalid` and renders the message in a `role="alert"` region.
+- `aria-invalid` is set on the input itself, not the wrapper, so the invalid state is announced on focus.
+
+## Do and don't
+
+<DoDont>
+  <Do>Use a checkbox for independent, non-exclusive choices.</Do>
+  <Dont>Use a checkbox for an immediate on/off setting. Use `Switch`.</Dont>
+  <Do>Use a parent checkbox with an indeterminate state for "select all" over a subset.</Do>
+  <Dont>Rely on the box alone for meaning in a list. Keep the label with it.</Dont>
+</DoDont>

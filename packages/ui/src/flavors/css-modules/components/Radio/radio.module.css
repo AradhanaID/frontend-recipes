@@ -1,0 +1,83 @@
+/* Radio — a square that fills with an ink dot when selected.
+   Deliberately square: a round radio would break the geometry of the system. */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-2);
+  padding: 0;
+  margin-top: var(--fr-space-1);
+}
+
+.itemsHorizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--fr-space-5);
+}
+
+.group > legend {
+  padding: 0;
+  margin-bottom: var(--fr-space-1);
+}
+
+.radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fr-space-2);
+  cursor: pointer;
+}
+
+.input {
+  border-radius: var(--fr-radius);
+  margin-top: 0.1875rem;
+}
+
+.input:checked {
+  border-color: var(--fr-ink);
+}
+
+.input:checked::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--fr-ink);
+}
+
+.input:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+.input:hover:not(:disabled):not(:checked) {
+  border-color: var(--fr-accent);
+}
+
+.radio:has(.input:disabled) {
+  cursor: not-allowed;
+}
+
+.input:disabled + .body {
+  color: var(--fr-disabled-ink);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.label {
+  font-size: var(--fr-text-body);
+  line-height: 1.5;
+  color: var(--fr-ink);
+}

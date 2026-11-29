@@ -1,0 +1,163 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  ButtonVariants,
+  ButtonSizes,
+  ButtonIcons,
+  ButtonStates,
+  ButtonLoadingDemo,
+  ButtonFullWidth,
+} from "@/demos/button";
+
+export const metadata = {
+  title: "Button",
+};
+
+A button, or an anchor when you give it an `href`. Four variants, three sizes, and a loading state that does not shift the layout.
+
+## Copy source
+
+<CopySource components={["Button"]} />
+
+## Variants
+
+<Preview
+  label="Four variants"
+  code={`<Button variant="primary">Primary</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="danger">Danger</Button>`}
+>
+  <ButtonVariants />
+</Preview>
+
+`primary` is filled with Racing Green and is the one action the user came to do. On a page with several actions, exactly one should be primary.
+
+That is the accent's one seat on any view with a primary action: the focus ring, the active rail item, and the links all move to ink or rule, so the green means "do this" and nothing else.
+
+`secondary` is the default and the workhorse: white surface, 1px ink rule.
+
+`ghost` has no chrome until hover. Use it for tertiary actions and for buttons inside an already-ruled container.
+
+`danger` is a solid red fill, reserved for the confirming action in a destructive flow. It is never used for a *close* or *cancel* — those are ghost.
+
+## Sizes
+
+<Preview
+  label="Three sizes"
+  code={`<Button size="sm" variant="primary">Small</Button>
+<Button size="md" variant="primary">Medium</Button>
+<Button size="lg" variant="primary">Large</Button>`}
+>
+  <ButtonSizes />
+</Preview>
+
+The three heights are shared with `Input` and `Select` — 28px, 36px, and 44px. A medium button and a medium input have the same height and rule weight, so they align in a row without a wrapper.
+
+## With icons
+
+<Preview
+  label="Icons before and after the label"
+  code={`<Button variant="primary" iconStart={<PlusIcon />}>New recipe</Button>
+<Button variant="secondary" iconEnd={<ArrowIcon />}>Continue</Button>
+
+{/* Icon-only: the accessible name replaces the visible label */}
+<Button variant="ghost" iconStart={<PlusIcon />} aria-label="Add" />`}
+>
+  <ButtonIcons />
+</Preview>
+
+Icons are passed as nodes and sized to 16px. The component does not ship an icon set — every icon is yours, which keeps the library free of a 400KB dependency for eleven glyphs.
+
+<Note title="Icon-only buttons need a name" tone="warn">
+  A button with no text has no accessible name. Pass `aria-label`. The component
+  cannot enforce this, because it cannot know what the icon means.
+</Note>
+
+## Disabled and loading
+
+<Preview
+  label="Disabled and loading"
+  code={`<Button variant="primary" disabled>Disabled</Button>
+<Button variant="primary" loading>Saving</Button>`}
+>
+  <ButtonStates />
+</Preview>
+
+Loading swaps in a square spinner and sets `disabled` plus `aria-busy`. The label stays in the DOM and keeps its box, so the button does not resize when the state flips — which is the difference between a calm interface and a jittery one.
+
+<Preview
+  label="Loading on click"
+  code={`const [loading, setLoading] = useState(false);
+
+<Button
+  variant="primary"
+  loading={loading}
+  onClick={() => {
+    setLoading(true);
+    window.setTimeout(() => setLoading(false), 1600);
+  }}
+>
+  {loading ? "Deploying" : "Deploy"}
+</Button>`}
+>
+  <ButtonLoadingDemo />
+</Preview>
+
+## Full width
+
+<Preview
+  label="Full width in a stacked form"
+  code={`<Button variant="primary" fullWidth>Save changes</Button>
+<Button variant="secondary" fullWidth>Discard</Button>`}
+>
+  <ButtonFullWidth />
+</Preview>
+
+## As a link
+
+Passing `href` renders an `<a>` with identical styling. This matters: a navigation that looks like a button should still be a link, so it can be opened in a new tab, middle-clicked, and announced as a link.
+
+```tsx
+<Button href="/docs/components/input">Read the Input docs</Button>
+```
+
+The component cannot infer intent, so choose deliberately: if it navigates, pass `href`; if it acts, leave it as a button.
+
+
+## Props
+
+<PropsTable
+  caption="Button props"
+  rows={[
+    { name: "variant", type: "'primary' | 'secondary' | 'ghost' | 'danger'", defaultValue: "secondary", description: "Visual weight and intent." },
+    { name: "size", type: "'sm' | 'md' | 'lg'", defaultValue: "md", description: "Control height, shared with Input and Select." },
+    { name: "loading", type: "boolean", defaultValue: "false", description: "Shows a spinner, disables the button, and sets aria-busy. Width is preserved." },
+    { name: "fullWidth", type: "boolean", defaultValue: "false", description: "Stretches the button to its container." },
+    { name: "iconStart", type: "ReactNode", description: "Node rendered before the label. Sized to 16px." },
+    { name: "iconEnd", type: "ReactNode", description: "Node rendered after the label. Sized to 16px." },
+    { name: "href", type: "string", description: "When present, renders an anchor instead of a button." },
+    { name: "type", type: "'button' | 'submit' | 'reset'", defaultValue: "button", description: "Only for the button form. Defaults to button so it never submits a form by accident." },
+  ]}
+/>
+
+All other props are forwarded to the underlying `<button>` or `<a>`.
+
+## Accessibility
+
+- Renders `<button type="button">` by default, so dropping one into a form does not submit it.
+- Loading sets `disabled` and `aria-busy="true"`; the disabled state is announced and activation is blocked at the element level, not by a click guard.
+- An `href` button becomes a real anchor, with `aria-disabled` and `tabIndex={-1}` while loading rather than a silently dead link.
+- Focus is a 2px ring at 2px offset, square, on every variant. Primary and danger are already filled with their accent, so their ring is ink — otherwise the ring would vanish against the fill.
+- Disabled buttons use `--fr-disabled-surface` and `--fr-disabled-ink`, which hold AA contrast against the surrounding surface.
+
+## Do and don't
+
+<DoDont>
+  <Do>One primary button per view. If you have two, one of them is secondary.</Do>
+  <Dont>Use `danger` for cancel or close. Those are not destructive.</Dont>
+  <Do>Pass `loading` instead of disabling on submit, so the user knows work is happening.</Do>
+  <Dont>Use a button for navigation. Pass `href` and get an anchor.</Dont>
+</DoDont>

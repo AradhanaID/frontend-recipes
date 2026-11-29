@@ -1,0 +1,108 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  BadgeTones,
+  BadgeWithDot,
+  BadgeSizes,
+  BadgeInTable,
+} from "@/demos/badge";
+
+export const metadata = {
+  title: "Badge",
+};
+
+A small ruled status marker. Square, uppercase, and never a pill — a capsule badge would contradict every other corner in the system.
+
+## Copy source
+
+<CopySource components={["Badge"]} />
+
+## Tones
+
+<Preview
+  label="Five tones"
+  code={`<Badge>Neutral</Badge>
+<Badge tone="accent">Accent</Badge>
+<Badge tone="success">Success</Badge>
+<Badge tone="warning">Warning</Badge>
+<Badge tone="danger">Danger</Badge>`}
+>
+  <BadgeTones />
+</Preview>
+
+Each tone pairs a soft fill with a rule in the same hue, so the badge reads even at 11px. `neutral` uses the sunken surface and a soft rule — it is the default, and the right choice when the badge is purely categorical.
+
+## With a status dot
+
+<Preview
+  label="A square dot for live status"
+  code={`<Badge tone="success" dot>Live</Badge>
+<Badge tone="warning" dot>Degraded</Badge>
+<Badge tone="danger" dot>Down</Badge>`}
+>
+  <BadgeWithDot />
+</Preview>
+
+The dot is a 6px square, not a circle. It exists to make a status scannable down a column — three dots in a column read faster than three words.
+
+## Sizes
+
+<Preview
+  label="Two sizes"
+  code={`<Badge size="sm" tone="accent">Small</Badge>
+<Badge size="md" tone="accent">Medium</Badge>`}
+>
+  <BadgeSizes />
+</Preview>
+
+`sm` is for dense contexts: inside table cells, next to a heading, in a list row. `md` is the default for standalone use.
+
+## In a table
+
+<Preview
+  label="Status column"
+  code={`<Badge tone="success" size="sm" dot>Stable</Badge>`}
+>
+  <BadgeInTable />
+</Preview>
+
+This is the canonical use: a status column. The badge carries a word *and* a colour, so the column survives greyscale printing and colour-vision deficiency.
+
+
+## Props
+
+<PropsTable
+  caption="Badge props"
+  rows={[
+    { name: "tone", type: "'neutral' | 'accent' | 'success' | 'warning' | 'danger'", defaultValue: "neutral", description: "Colour family. Pairs a soft fill with a matching rule." },
+    { name: "size", type: "'sm' | 'md'", defaultValue: "md", description: "Padding and font size. Use sm inside tables and tight rows." },
+    { name: "dot", type: "boolean", defaultValue: "false", description: "Renders a 6px square status dot before the label." },
+    { name: "children", type: "ReactNode", required: true, description: "The label. Rendered uppercase." },
+  ]}
+/>
+
+The badge renders a `<span>`; all other props forward to it.
+
+## Accessibility
+
+- Rendered as a `<span>`, so it never announces itself as a button or a landmark.
+- The label is uppercased with CSS, not by transforming the string, so the accessible name stays in the original casing.
+- The dot is `aria-hidden` — it duplicates the tone, and announcing "black square" adds nothing.
+- Never use a tone as the only signal. The text label always states the status.
+
+<Note title="Text-transform and screen readers" tone="warn">
+  Uppercasing with CSS is the safe approach: assistive technology reads the
+  original string. Writing `LIVE` in the markup instead can cause some readers
+  to spell it letter by letter.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Use a badge for a short, categorical status: a state, a plan, a role.</Do>
+  <Dont>Put a sentence in a badge. Past three words it is a paragraph.</Dont>
+  <Do>Pair a tone with a word, so meaning survives without colour.</Do>
+  <Dont>Use a badge as a button. It is not interactive.</Dont>
+</DoDont>

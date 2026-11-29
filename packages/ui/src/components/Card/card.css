@@ -1,0 +1,68 @@
+/* Card — a ruled cell. Sections are divided by full-bleed 1px rules. */
+
+.fr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--fr-surface);
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+}
+
+.fr-card--raised {
+  box-shadow: var(--fr-shadow-hard);
+}
+
+.fr-card__eyebrow {
+  padding: var(--fr-space-3) var(--fr-space-4);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  background: var(--fr-surface-sunken);
+}
+
+.fr-card__header {
+  padding: var(--fr-space-4);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-1);
+}
+
+.fr-card__header > h2,
+.fr-card__header > h3 {
+  font-size: var(--fr-text-h3);
+  font-weight: var(--fr-weight-semibold);
+}
+
+.fr-card__body {
+  padding: var(--fr-space-4);
+  flex: 1 1 auto;
+}
+
+.fr-card__footer {
+  padding: var(--fr-space-3) var(--fr-space-4);
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+}
+
+.fr-card--flush > .fr-card__header,
+.fr-card--flush > .fr-card__body,
+.fr-card--flush > .fr-card__footer {
+  padding: 0;
+}
+
+/* A card whose direct child fills the width, e.g. a table. */
+.fr-card > .fr-card__body > .fr-card__fill {
+  margin: calc(var(--fr-space-4) * -1);
+}
+
+.fr-card__body > p {
+  max-width: var(--fr-measure);
+  color: var(--fr-ink-muted);
+}
+
+.fr-card__body > p + p {
+  margin-top: var(--fr-space-3);
+}

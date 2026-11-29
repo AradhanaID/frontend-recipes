@@ -1,0 +1,39 @@
+/* Two things utilities cannot say: the scrim is a color-mix against the ink
+   token so it follows the theme, and the entrance is a keyframe. */
+
+.fr-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--fr-ink) 55%, transparent);
+  animation: fr-fade-in var(--fr-duration-base) var(--fr-ease);
+}
+
+@keyframes fr-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fr-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fr-dialog {
+  animation: fr-dialog-in var(--fr-duration-base) var(--fr-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-dialog {
+    animation: none;
+  }
+}

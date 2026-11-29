@@ -1,0 +1,140 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  DialogBasic,
+  DialogSizes,
+  DialogConfirm,
+  DialogNonDismissible,
+} from "@/demos/dialog";
+
+export const metadata = {
+  title: "Dialog",
+};
+
+A modal dialog. Portal to `<body>`, focus trap, scroll lock, Escape to close, and focus restored to the trigger.
+
+This is the one component with real machinery. Everything it does is visible in `Dialog.tsx` and `internal/focus.ts` — about 250 lines of code between them, and none of it is hidden behind a dependency.
+
+## Copy source
+
+<CopySource components={["Dialog"]} />
+
+## Basic
+
+<Preview
+  label="A dialog with a form and a footer"
+  code={`const [open, setOpen] = useState(false);
+
+<Button variant="primary" onClick={() => setOpen(true)}>Open dialog</Button>
+
+<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Rename workspace"
+  description="This changes the name for everyone."
+  footer={
+    <>
+      <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+      <Button variant="primary" onClick={() => setOpen(false)}>Save</Button>
+    </>
+  }
+>
+  <Input label="Workspace name" defaultValue="Acme design" />
+</Dialog>`}
+>
+  <DialogBasic />
+</Preview>
+
+The dialog is rendered only while `open` is true, so its children unmount on close. If you need to preserve form state across open and close, lift it into the parent — which is also where it belongs if the form is meaningful.
+
+## Sizes
+
+<Preview
+  label="Three widths"
+  code={`<Dialog size="sm" …>…</Dialog>
+<Dialog size="md" …>…</Dialog>
+<Dialog size="lg" …>…</Dialog>`}
+>
+  <DialogSizes />
+</Preview>
+
+`sm` is 24rem and suits a confirmation. `md` is 34rem and is the default. `lg` is 52rem, for a dialog that genuinely contains a form with several fields.
+
+A dialog that needs `lg` is usually a page. Resist the temptation.
+
+## Confirmation
+
+<Preview
+  label="ConfirmDialog for the two-action case"
+  code={`<ConfirmDialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Delete this recipe?"
+  description="This cannot be undone."
+  confirmLabel="Delete"
+  destructive
+  onConfirm={handleDelete}
+>
+  The recipe and its revision history will be permanently removed.
+</ConfirmDialog>`}
+>
+  <DialogConfirm />
+</Preview>
+
+`ConfirmDialog` composes `Dialog` with a cancel/confirm footer. `destructive` makes the confirm action the red `danger` variant. It closes itself after `onConfirm` runs.
+
+## Non-dismissible
+
+<Preview
+  label="Blocks Escape, the backdrop, and the close button"
+  code={`<Dialog dismissible={false} showCloseButton={false} …>
+  The only way out is the footer action.
+</Dialog>`}
+>
+  <DialogNonDismissible />
+</Preview>
+
+Use this only when there is genuinely no safe way to abort — a migration already in flight, for example. A dialog the user cannot escape is a dialog they will resent.
+
+<Note title="Always leave a visible exit" tone="warn">
+  If `dismissible` is false, the footer must contain an action that closes the
+  dialog. Otherwise a keyboard user is trapped with no route out, which is a WCAG
+  failure regardless of intent.
+</Note>
+
+
+## Props
+
+<PropsTable
+  caption="Dialog props"
+  rows={[
+    { name: "open", type: "boolean", required: true, description: "Controls visibility. Children unmount when false." },
+    { name: "onClose", type: "() => void", required: true, description: "Called on Escape, backdrop click, and the close button." },
+    { name: "title", type: "string", required: true, description: "Rendered as the heading and used as the accessible name (aria-labelledby)." },
+    { name: "description", type: "string", description: "Secondary line, linked with aria-describedby." },
+    { name: "size", type: "'sm' | 'md' | 'lg'", defaultValue: "md", description: "Maximum panel width: 24rem, 34rem, or 52rem." },
+    { name: "dismissible", type: "boolean", defaultValue: "true", description: "Allows Escape and backdrop dismissal." },
+    { name: "showCloseButton", type: "boolean", defaultValue: "true", description: "Renders the close affordance in the header." },
+    { name: "footer", type: "ReactNode", description: "Footer content, usually actions." },
+  ]}
+/>
+
+## Accessibility
+
+- `role="dialog"` and `aria-modal="true"`, labelled by the title and described by the description.
+- Focus moves into the panel on open, cycles within it on Tab and Shift+Tab, and returns to the previously focused element on close.
+- Escape closes unless `dismissible` is false. The handler is on `document`, so it works regardless of where focus sits inside the panel.
+- Body scroll is locked while open, with scrollbar-width compensation so the page does not jump. The lock is reference-counted, so nested overlays do not fight over it.
+- The backdrop is `aria-hidden`, so it is not reachable by assistive technology.
+- The close button has an explicit `aria-label="Close dialog"`.
+
+## Do and don't
+
+<DoDont>
+  <Do>Use a dialog for a decision the user must make before continuing.</Do>
+  <Dont>Use a dialog for information the page could show inline.</Dont>
+  <Do>Put the title in the `title` prop, not as a heading inside children.</Do>
+  <Dont>Stack dialogs. Split the flow into steps.</Dont>
+</DoDont>

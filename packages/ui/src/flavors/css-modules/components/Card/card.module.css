@@ -1,0 +1,74 @@
+/* Card — a ruled cell. Sections are divided by full-bleed 1px rules. */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--fr-surface);
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+}
+
+.raised {
+  box-shadow: var(--fr-shadow-hard);
+}
+
+.eyebrow {
+  padding: var(--fr-space-3) var(--fr-space-4);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  background: var(--fr-surface-sunken);
+  font-size: var(--fr-text-micro);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: var(--fr-tracking-micro);
+  text-transform: uppercase;
+  color: var(--fr-ink-muted);
+  line-height: 1.2;
+}
+
+.header {
+  padding: var(--fr-space-4);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-1);
+}
+
+.header > h2,
+.header > h3 {
+  font-size: var(--fr-text-h3);
+  font-weight: var(--fr-weight-semibold);
+}
+
+.body {
+  padding: var(--fr-space-4);
+  flex: 1 1 auto;
+}
+
+.body > p {
+  max-width: var(--fr-measure);
+  color: var(--fr-ink-muted);
+}
+
+.body > p + p {
+  margin-top: var(--fr-space-3);
+}
+
+.footer {
+  padding: var(--fr-space-3) var(--fr-space-4);
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+}
+
+.flush > .header,
+.flush > .body,
+.flush > .footer {
+  padding: 0;
+}
+
+/* A card whose direct child fills the width, e.g. a table. */
+.card > .body > .fill {
+  margin: calc(var(--fr-space-4) * -1);
+}

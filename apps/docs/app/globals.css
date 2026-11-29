@@ -1,0 +1,1122 @@
+/* Composes the library's tokens, so the docs cannot drift from what they document. */
+
+/* Site typeface. Two variable files, latin and latin-ext, weight 400-700. OFL-1.1 — see /fonts/miranda-sans/OFL.txt. */
+
+@font-face {
+  font-family: "Miranda Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/miranda-sans/miranda-sans-latin-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Miranda Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/miranda-sans/miranda-sans-latin-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Miranda Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/miranda-sans/miranda-sans-latin-ext-wght-normal.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Miranda Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/miranda-sans/miranda-sans-latin-ext-wght-italic.woff2")
+    format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Site typeface — site chrome, not a library requirement: anything copied from these pages still renders with the system stack. */
+
+:root {
+  --fr-font-sans: "Miranda Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- Shell ---- */
+
+.site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fr-paper);
+}
+
+/* The header is a ruled band, not a floating bar. No shadow, no blur. */
+.site__bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-4);
+  height: 3rem;
+  padding: 0 var(--fr-space-5);
+  background: var(--fr-paper);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+}
+
+.site__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  color: var(--fr-ink);
+  text-decoration: none;
+  font-weight: var(--fr-weight-semibold);
+  font-size: var(--fr-text-small);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* An ink square: the accent's one seat on the landing page is the primary button. */
+.site__mark {
+  display: grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--fr-ink);
+}
+
+.site__bar-spacer {
+  flex: 1 1 auto;
+}
+
+.site__bar-links {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-1);
+}
+
+.site__version {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  color: var(--fr-ink-subtle);
+  padding: 0.125rem var(--fr-space-2);
+  border: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-radius: var(--fr-radius);
+  margin-right: var(--fr-space-2);
+}
+
+.site__icon-button {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  background: transparent;
+  border: var(--fr-rule-width) solid transparent;
+  border-radius: var(--fr-radius);
+  color: var(--fr-ink-muted);
+  cursor: pointer;
+  transition: color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.site__icon-button:hover {
+  color: var(--fr-ink);
+  border-color: var(--fr-rule-soft);
+}
+
+/* ---- Docs layout — rail, article, outline ---- */
+
+.shell {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+  max-width: 86rem;
+  margin: 0 auto;
+}
+
+.shell__rail {
+  position: sticky;
+  top: 3rem;
+  height: calc(100vh - 3rem);
+  overflow-y: auto;
+  padding: var(--fr-space-5) var(--fr-space-4) var(--fr-space-8) var(--fr-space-5);
+  border-right: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.shell__main {
+  min-width: 0;
+  padding: var(--fr-space-7) var(--fr-space-7) var(--fr-space-9);
+}
+
+.shell__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  gap: var(--fr-space-8);
+  align-items: start;
+}
+
+.shell__article {
+  min-width: 0;
+  max-width: 42rem;
+}
+
+.shell__outline {
+  position: sticky;
+  top: 5rem;
+  font-size: var(--fr-text-small);
+}
+
+@media (max-width: 64rem) {
+  .shell__content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell__outline {
+    display: none;
+  }
+  .shell__main {
+    padding: var(--fr-space-6) var(--fr-space-5) var(--fr-space-8);
+  }
+}
+
+@media (max-width: 54rem) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell__rail {
+    position: static;
+    height: auto;
+    border-right: 0;
+    padding: var(--fr-space-4) var(--fr-space-4) var(--fr-space-4);
+  }
+  .shell__main {
+    padding: var(--fr-space-5) var(--fr-space-4) var(--fr-space-8);
+  }
+}
+
+/* ---- Sidebar rail ---- */
+
+.rail__group + .rail__group {
+  margin-top: var(--fr-space-5);
+  padding-top: var(--fr-space-4);
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.rail__title {
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-2);
+  margin-bottom: var(--fr-space-2);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+}
+
+.rail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* An ink rule in the gutter plus a weight change; the accent is spent elsewhere. */
+.rail__link {
+  display: block;
+  padding: 0.25rem 0 var(--fr-space-1) var(--fr-space-3);
+  border-left: var(--fr-rule-width-strong) solid transparent;
+  color: var(--fr-ink-muted);
+  text-decoration: none;
+  font-size: var(--fr-text-small);
+  line-height: 1.45;
+}
+
+.rail__link:hover {
+  color: var(--fr-ink);
+}
+
+.rail__link[aria-current="page"] {
+  color: var(--fr-ink);
+  font-weight: var(--fr-weight-semibold);
+  border-left-color: var(--fr-ink);
+}
+
+/* ---- Outline ---- */
+
+.outline__title {
+  margin-bottom: var(--fr-space-2);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+}
+
+.outline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.outline__link {
+  display: block;
+  padding: 0.1875rem 0;
+  color: var(--fr-ink-muted);
+  text-decoration: none;
+  font-size: var(--fr-text-small);
+  line-height: 1.45;
+}
+
+.outline__link:hover {
+  color: var(--fr-accent);
+}
+
+.outline__link--sub {
+  padding-left: var(--fr-space-3);
+  font-size: var(--fr-text-micro);
+}
+
+/* ---- Page header ---- */
+
+.page-head {
+  margin-bottom: var(--fr-space-6);
+}
+
+.page-head__title {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: var(--fr-weight-semibold);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  color: var(--fr-ink);
+  max-width: 22ch;
+}
+
+.page-head__summary {
+  margin-top: var(--fr-space-3);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--fr-ink-muted);
+  max-width: 46ch;
+}
+
+/* ---- Prose ---- */
+
+.prose {
+  font-size: var(--fr-text-body);
+  line-height: var(--fr-leading-body);
+  color: var(--fr-ink-muted);
+}
+
+.prose > * + * {
+  margin-top: var(--fr-space-4);
+}
+
+/* Section breaks are space alone; a rule above every h2 would be texture, not structure. */
+.prose h2 {
+  margin-top: var(--fr-space-8);
+  font-size: 1.625rem;
+  font-weight: var(--fr-weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--fr-ink);
+  scroll-margin-top: 4.5rem;
+  max-width: 28ch;
+}
+
+.prose h3 {
+  margin-top: var(--fr-space-6);
+  font-size: var(--fr-text-h3);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+  scroll-margin-top: 4.5rem;
+}
+
+.prose h4 {
+  margin-top: var(--fr-space-5);
+  font-size: var(--fr-text-body);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+}
+
+.prose p {
+  max-width: var(--fr-measure);
+}
+
+.prose strong {
+  color: var(--fr-ink);
+  font-weight: var(--fr-weight-semibold);
+}
+
+.prose a {
+  color: var(--fr-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  color: var(--fr-accent-hover);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-2);
+  max-width: var(--fr-measure);
+}
+
+.prose li::marker {
+  color: var(--fr-ink-subtle);
+}
+
+.prose hr {
+  margin: var(--fr-space-7) 0;
+  border: 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.prose blockquote {
+  margin: var(--fr-space-5) 0;
+  padding-left: var(--fr-space-4);
+  border-left: var(--fr-rule-width-strong) solid var(--fr-accent);
+  color: var(--fr-ink);
+}
+
+.prose :not(pre) > code {
+  padding: 0.08em 0.3em;
+  background: var(--fr-surface-sunken);
+  border-radius: var(--fr-radius);
+  font-family: var(--fr-font-mono);
+  font-size: 0.85em;
+  color: var(--fr-ink);
+  white-space: nowrap;
+}
+
+/* ---- Code ---- */
+
+.code {
+  position: relative;
+  margin: var(--fr-space-4) 0;
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  background: var(--fr-surface);
+  overflow: hidden;
+}
+
+.code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fr-space-3);
+  padding: var(--fr-space-1) var(--fr-space-2) var(--fr-space-1) var(--fr-space-3);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.code__lang {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  color: var(--fr-ink-subtle);
+}
+.code__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem var(--fr-space-2);
+  background: transparent;
+  border: var(--fr-rule-width) solid transparent;
+  border-radius: var(--fr-radius);
+  font-size: 0.625rem;
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: 0.02em;
+  color: var(--fr-ink-muted);
+  cursor: pointer;
+}
+
+.code__copy:hover {
+  color: var(--fr-ink);
+  border-color: var(--fr-rule-soft);
+}
+
+.code pre {
+  margin: 0;
+  padding: var(--fr-space-4);
+  overflow-x: auto;
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-small);
+  line-height: 1.7;
+  color: var(--fr-ink);
+  tab-size: 2;
+  /* Shiki writes its own background on the <pre>; the frame around it is the surface. */
+  background: transparent;
+}
+
+.code code {
+  font-family: inherit;
+}
+
+/* ---- Highlighted source ---- */
+
+/* Shiki's colours are `var(--fr-*)` references, so there is nothing to restyle and dark mode follows for free. What is left is the shape. */
+
+.code__body {
+  display: block;
+}
+
+.code__body pre {
+  margin: 0;
+  padding: var(--fr-space-4);
+  overflow-x: auto;
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-small);
+  line-height: 1.7;
+  tab-size: 2;
+  background: transparent;
+}
+
+.code__body code {
+  font-family: inherit;
+  /* Shiki's markup is inline spans; pre keeps tokens from breaking mid-word. */
+  white-space: pre;
+}
+
+.code__body .shiki {
+  background: transparent;
+}
+
+/* The plain-text fallback has no spans and no line wrappers. */
+.code__body .shiki--plain code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---- Preview — a live example, ruled rather than boxed in chrome ---- */
+
+.preview {
+  margin: var(--fr-space-5) 0;
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  background: var(--fr-surface);
+  overflow: hidden;
+}
+
+.preview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fr-space-3);
+  padding: var(--fr-space-1) 0.375rem var(--fr-space-1) var(--fr-space-3);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.preview__label {
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-medium);
+  color: var(--fr-ink-muted);
+}
+
+.preview__actions {
+  display: flex;
+  gap: var(--fr-space-1);
+}
+
+.preview__stage {
+  padding: var(--fr-space-6) var(--fr-space-5);
+  background: var(--fr-surface);
+}
+
+.preview__stage--centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview__stage--muted {
+  background: var(--fr-surface-sunken);
+}
+
+/* The one place the docs show the grid instead of describing it. */
+.preview__stage--grid {
+  background-image:
+    linear-gradient(to right, var(--fr-rule-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--fr-rule-soft) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: -1px -1px;
+}
+
+.preview__source {
+  border-top: var(--fr-rule-width) solid var(--fr-rule);
+}
+
+.preview__source .code {
+  margin: 0;
+  border: 0;
+}
+
+/* ---- Copy source — the real files, printed for copying ---- */
+
+.source {
+  margin: var(--fr-space-5) 0;
+}
+
+/* The flavor picker: a ruled row of segments, ink on the active one. The accent is spent on the page's primary action, so selection is weight and fill. */
+.flavor {
+  margin: 0 0 var(--fr-space-4);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.flavor__legend {
+  padding: 0;
+  margin-bottom: var(--fr-space-2);
+  font-size: var(--fr-text-micro);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: var(--fr-tracking-micro);
+  text-transform: uppercase;
+  color: var(--fr-ink-subtle);
+}
+
+.flavor__segments {
+  display: inline-flex;
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+}
+
+.flavor__segment {
+  padding: var(--fr-space-1) var(--fr-space-3);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-medium);
+  color: var(--fr-ink-muted);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--fr-duration-fast) var(--fr-ease),
+    color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.flavor__segment + .flavor__segment {
+  border-left: var(--fr-rule-width) solid var(--fr-rule);
+}
+
+.flavor__segment:hover {
+  background: var(--fr-surface-sunken);
+  color: var(--fr-ink);
+}
+
+.flavor__segment--active {
+  background: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+.flavor__segment--active:hover {
+  background: var(--fr-ink);
+  color: var(--fr-paper);
+}
+
+/* The focus belongs on the segment, not the visually hidden input inside it. */
+.flavor__segment:has(:focus-visible) {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: calc(var(--fr-focus-offset) * -1);
+}
+
+.source__requires {
+  margin-bottom: var(--fr-space-4);
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-micro);
+  letter-spacing: 0.02em;
+  color: var(--fr-ink-subtle);
+}
+
+.source__lead {
+  font-size: var(--fr-text-small);
+  color: var(--fr-ink-muted);
+  max-width: var(--fr-measure);
+}
+
+.source__lead + .source__lead {
+  margin-top: var(--fr-space-5);
+}
+
+.source__lead code {
+  padding: 0.08em 0.3em;
+  background: var(--fr-surface-sunken);
+  font-family: var(--fr-font-mono);
+  font-size: 0.85em;
+  color: var(--fr-ink);
+}
+
+/* The path sits inside the same 1px frame, so the file name reads as a heading. */
+.source__path {
+  display: block;
+  padding: var(--fr-space-1) var(--fr-space-3);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  background: var(--fr-surface-sunken);
+  font-size: 0.625rem;
+  color: var(--fr-ink-muted);
+}
+
+.source__path code {
+  font-family: var(--fr-font-mono);
+  font-size: 0.625rem;
+}
+
+.source__file {
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+  overflow: hidden;
+  margin-top: var(--fr-space-3);
+}
+
+.source__file .code {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.source__file .code__head {
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+/* Collapsed shared files show their path as the summary and open on click. */
+details.source__file > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.source__file > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.source__file > summary::after {
+  content: "Show";
+  float: right;
+  font-size: var(--fr-text-micro);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink-subtle);
+}
+
+details.source__file[open] > summary::after {
+  content: "Hide";
+}
+
+details.source__file[open] > summary {
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+/* ---- Props table ---- */
+
+.props {
+  margin: var(--fr-space-5) 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule);
+  overflow-x: auto;
+}
+
+.props table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fr-text-small);
+}
+
+.props th {
+  padding: var(--fr-space-2) var(--fr-space-3) var(--fr-space-2) 0;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.props td {
+  padding: var(--fr-space-3) var(--fr-space-3) var(--fr-space-3) 0;
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  vertical-align: top;
+  line-height: 1.5;
+  color: var(--fr-ink-muted);
+}
+
+.props tr:last-child td {
+  border-bottom: 0;
+}
+
+.props__name {
+  font-family: var(--fr-font-mono);
+  font-size: 0.6875rem;
+  color: var(--fr-ink);
+  white-space: nowrap;
+}
+
+.props__type {
+  font-family: var(--fr-font-mono);
+  font-size: 0.6875rem;
+  color: var(--fr-ink-muted);
+  word-break: break-word;
+}
+
+.props__default {
+  font-family: var(--fr-font-mono);
+  font-size: 0.6875rem;
+  color: var(--fr-ink-subtle);
+  white-space: nowrap;
+}
+
+.props__required {
+  margin-left: 0.125rem;
+  color: var(--fr-accent);
+}
+
+/* ---- Asides and guidance ---- */
+
+/* An aside is marked by an indent and a green rule, the accent's one seat here. */
+.note {
+  margin: var(--fr-space-6) 0;
+  padding-left: var(--fr-space-4);
+  border-left: var(--fr-rule-width-strong) solid var(--fr-accent);
+  color: var(--fr-ink-muted);
+  font-size: var(--fr-text-small);
+  line-height: 1.6;
+  max-width: var(--fr-measure);
+}
+
+.note__title {
+  margin-bottom: var(--fr-space-1);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+  color: var(--fr-ink);
+}
+
+.note--warn {
+  border-left-color: var(--fr-warning);
+}
+
+.note--danger {
+  border-left-color: var(--fr-danger);
+}
+
+/* Do / don't is a two-column ruled pair, not two rounded cards. */
+.dodont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0;
+  margin: var(--fr-space-5) 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-left: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.dodont__item {
+  padding: var(--fr-space-3) var(--fr-space-4);
+  border-right: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+  font-size: var(--fr-text-small);
+  line-height: 1.55;
+  color: var(--fr-ink-muted);
+}
+
+.dodont__label {
+  display: block;
+  margin-bottom: var(--fr-space-2);
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-semibold);
+}
+
+.dodont__item--do .dodont__label {
+  color: var(--fr-success);
+}
+
+.dodont__item--dont .dodont__label {
+  color: var(--fr-danger);
+}
+
+/* Previous / next: a ruled footer, arrows carrying the direction. */
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: var(--fr-space-8);
+  border-top: var(--fr-rule-width) solid var(--fr-rule);
+}
+
+.pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: var(--fr-space-4) var(--fr-space-4) var(--fr-space-4) 0;
+  text-decoration: none;
+  color: var(--fr-ink);
+}
+
+.pager__link:hover .pager__title {
+  color: var(--fr-accent);
+}
+
+.pager__link--next {
+  text-align: right;
+  align-items: flex-end;
+  padding-right: 0;
+  padding-left: var(--fr-space-4);
+  border-left: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.pager__direction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: var(--fr-text-small);
+  font-weight: var(--fr-weight-medium);
+  color: var(--fr-ink-subtle);
+}
+
+.pager__title {
+  font-size: var(--fr-text-body);
+  font-weight: var(--fr-weight-semibold);
+}
+
+/* ---- Landing — an editorial page, not a feature grid ---- */
+
+.landing {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--fr-space-6);
+}
+
+/* Asymmetric on purpose: the claim at reading measure, the artifact on the right. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--fr-space-8);
+  align-items: end;
+  padding: var(--fr-space-9) 0 var(--fr-space-8);
+}
+
+@media (max-width: 56rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--fr-space-6);
+    padding: var(--fr-space-7) 0 var(--fr-space-6);
+  }
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 5.4vw, 3.9rem);
+  font-weight: var(--fr-weight-semibold);
+  line-height: 1.01;
+  letter-spacing: -0.035em;
+  color: var(--fr-ink);
+  max-width: 17ch;
+}
+
+.hero__lede {
+  margin-top: var(--fr-space-5);
+  max-width: 42ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--fr-ink-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--fr-space-3);
+  margin-top: var(--fr-space-6);
+}
+
+/* The artifact: the thing the page is about, shown rather than described. */
+.hero__artifact {
+  border: var(--fr-rule-width) solid var(--fr-rule);
+  border-radius: var(--fr-radius);
+}
+
+.hero__artifact pre {
+  margin: 0;
+  padding: var(--fr-space-3);
+  overflow-x: auto;
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-small);
+  line-height: 1.8;
+  color: var(--fr-ink);
+}
+
+.hero__artifact-note {
+  padding: var(--fr-space-2) var(--fr-space-3);
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  font-size: var(--fr-text-micro);
+  color: var(--fr-ink-subtle);
+}
+
+/* The component index is a ruled list — one row per component, no cards. */
+.index {
+  border-top: var(--fr-rule-width) solid var(--fr-rule);
+  padding: var(--fr-space-6) 0 var(--fr-space-7);
+}
+
+.index__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fr-space-4);
+  margin-bottom: var(--fr-space-3);
+}
+
+.index__title {
+  font-size: var(--fr-text-h2);
+  font-weight: var(--fr-weight-semibold);
+  letter-spacing: -0.015em;
+  color: var(--fr-ink);
+}
+
+.index__count {
+  font-family: var(--fr-font-mono);
+  font-size: var(--fr-text-small);
+  color: var(--fr-ink-subtle);
+}
+
+.index__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.index__row {
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
+}
+
+.index__link {
+  display: grid;
+  grid-template-columns: 1.5rem 8rem minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: var(--fr-space-3);
+  padding: var(--fr-space-3) 0;
+  text-decoration: none;
+  color: var(--fr-ink);
+}
+
+.index__link:hover {
+  color: var(--fr-accent);
+}
+
+.index__icon {
+  display: grid;
+  place-items: center;
+  color: var(--fr-ink-subtle);
+}
+
+.index__link:hover .index__icon {
+  color: var(--fr-accent);
+}
+
+.index__name {
+  font-size: var(--fr-text-body);
+  font-weight: var(--fr-weight-semibold);
+}
+
+.index__role {
+  font-size: var(--fr-text-small);
+  color: var(--fr-ink-muted);
+}
+
+.index__arrow {
+  display: grid;
+  place-items: center;
+  color: var(--fr-ink-subtle);
+}
+
+.index__link:hover .index__arrow {
+  color: var(--fr-accent);
+}
+
+@media (max-width: 40rem) {
+  .index__link {
+    grid-template-columns: 1.25rem minmax(0, 1fr) 1rem;
+  }
+  .index__role {
+    display: none;
+  }
+}
+
+/* Closing band, on the inverse ground. */
+.landing-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--fr-space-3);
+  margin-top: var(--fr-space-6);
+  padding: var(--fr-space-5) 0 var(--fr-space-7);
+  border-top: var(--fr-rule-width) solid var(--fr-rule);
+  font-size: var(--fr-text-small);
+  color: var(--fr-ink-muted);
+}
+
+.landing-foot a {
+  color: var(--fr-ink);
+  text-decoration: none;
+}
+
+.landing-foot a:hover {
+  color: var(--fr-accent);
+}
+
+/* ---- Mobile navigation ---- */
+
+.mobile-nav__panel {
+  padding: var(--fr-space-4) var(--fr-space-4) var(--fr-space-5);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+  background: var(--fr-paper);
+}
+
+.site__nav-toggle {
+  display: none;
+}
+
+@media (max-width: 54rem) {
+  .site__nav-toggle {
+    display: grid;
+  }
+  .site__rail-desktop {
+    display: none;
+  }
+  .landing {
+    padding: 0 var(--fr-space-4);
+  }
+}
+
+/* ---- Theme toggle ---- */
+
+/* Both icons are in the DOM and CSS picks one from the same attribute the theme uses, so the right icon is there on the first paint with no client read. */
+
+.site__theme-icon {
+  display: grid;
+  place-items: center;
+}
+
+.site__theme-icon--dark {
+  display: none;
+}
+
+[data-theme="dark"] .site__theme-icon--light {
+  display: none;
+}
+
+[data-theme="dark"] .site__theme-icon--dark {
+  display: grid;
+}

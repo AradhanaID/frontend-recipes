@@ -1,0 +1,58 @@
+/* Input — shares the control box with Select and Textarea, imported rather than
+   inherited from a global stylesheet. */
+
+.input {
+  display: block;
+}
+
+.sizeSm {
+  min-height: var(--fr-control-sm);
+  padding: var(--fr-space-1) var(--fr-space-2);
+  font-size: var(--fr-text-small);
+}
+
+.sizeLg {
+  min-height: var(--fr-control-lg);
+  padding: var(--fr-space-3) var(--fr-space-4);
+  font-size: 1rem;
+}
+
+.wrap {
+  position: relative;
+  display: block;
+}
+
+.wrap > .input {
+  width: 100%;
+}
+
+.hasStart {
+  padding-left: 2.25rem;
+}
+
+.hasEnd {
+  padding-right: 2.25rem;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--fr-ink-subtle);
+  pointer-events: none;
+}
+
+.icon > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.iconStart {
+  left: var(--fr-space-3);
+}
+
+.iconEnd {
+  right: var(--fr-space-3);
+}

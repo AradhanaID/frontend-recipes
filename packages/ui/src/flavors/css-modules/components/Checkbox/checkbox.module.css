@@ -1,0 +1,80 @@
+/* Checkbox — a hard 16px square that fills with ink when checked. */
+
+.check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-1);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fr-space-2);
+  min-height: 1.5rem;
+}
+
+.label {
+  font-size: var(--fr-text-body);
+  line-height: 1.5;
+  color: var(--fr-ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  margin-top: 0.1875rem;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--fr-accent);
+}
+
+.input:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+/* The checkmark is a square tick drawn with a CSS clip, not an icon font. */
+.input:checked {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+}
+
+.input:checked::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.25rem;
+  border-left: 2px solid var(--fr-paper);
+  border-bottom: 2px solid var(--fr-paper);
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.input:indeterminate {
+  background: var(--fr-ink);
+  border-color: var(--fr-ink);
+}
+
+.input:indeterminate::after {
+  content: "";
+  width: 0.5rem;
+  height: 2px;
+  background: var(--fr-paper);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--fr-danger);
+}
+
+.input:disabled + .label {
+  color: var(--fr-disabled-ink);
+  cursor: not-allowed;
+}
+
+.hint {
+  padding-left: calc(1rem + var(--fr-space-2));
+}
+
+.stacked .row {
+  flex-direction: column;
+  gap: var(--fr-space-2);
+}

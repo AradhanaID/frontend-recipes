@@ -1,0 +1,87 @@
+/* Radio — a square that fills with an ink dot when selected.
+   Deliberately square: a round radio would break the geometry of the system. */
+
+.fr-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fr-radio-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fr-space-2);
+  padding: 0;
+  margin-top: var(--fr-space-1);
+}
+
+.fr-radio-group--horizontal .fr-radio-group__items {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--fr-space-5);
+}
+
+.fr-radio-group > legend {
+  padding: 0;
+  margin-bottom: var(--fr-space-1);
+}
+
+.fr-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fr-space-2);
+  cursor: pointer;
+}
+
+.fr-radio__input {
+  border-radius: var(--fr-radius);
+  margin-top: 0.1875rem;
+}
+
+.fr-radio__input:checked {
+  border-color: var(--fr-ink);
+}
+
+.fr-radio__input:checked::after {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--fr-ink);
+}
+
+.fr-radio__input:focus-visible {
+  outline: var(--fr-focus-width) solid var(--fr-accent);
+  outline-offset: var(--fr-focus-offset);
+}
+
+.fr-radio__input:hover:not(:disabled):not(:checked) {
+  border-color: var(--fr-accent);
+}
+
+.fr-radio:has(.fr-radio__input:disabled) {
+  cursor: not-allowed;
+}
+
+.fr-radio__input:disabled + .fr-radio__body {
+  color: var(--fr-disabled-ink);
+}
+
+.fr-radio__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.fr-radio__label {
+  font-size: var(--fr-text-body);
+  line-height: 1.5;
+  color: var(--fr-ink);
+}
+
+.fr-radio__body .fr-field__hint {
+  font-size: var(--fr-text-small);
+}

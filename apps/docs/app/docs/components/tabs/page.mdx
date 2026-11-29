@@ -1,0 +1,149 @@
+import { Preview } from "@/components/Preview";
+import { CopySource } from "@/components/CopySource";
+import { PropsTable } from "@/components/PropsTable";
+import { Note, DoDont, Do, Dont } from "@/components/DocBlocks";
+import {
+  TabsBasic,
+  TabsWithCounts,
+  TabsVertical,
+  TabsControlled,
+} from "@/demos/tabs";
+
+export const metadata = {
+  title: "Tabs",
+};
+
+Compound tabs with a roving tabindex. Only the active tab is in the tab order; the arrow keys move selection — the pattern the ARIA authoring practices describe.
+
+This is the one ARIA pattern in the library that genuinely needs JavaScript, and it is about 40 lines of keyboard handling.
+
+## Copy source
+
+<CopySource components={["Tabs"]} />
+
+## Basic
+
+<Preview
+  label="A tablist with panels"
+  code={`<Tabs defaultValue="overview" aria-label="Recipe details">
+  <Tabs.List>
+    <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+    <Tabs.Trigger value="usage">Usage</Tabs.Trigger>
+    <Tabs.Trigger value="props">Props</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Panel value="overview">…</Tabs.Panel>
+  <Tabs.Panel value="usage">…</Tabs.Panel>
+  <Tabs.Panel value="props">…</Tabs.Panel>
+</Tabs>`}
+>
+  <TabsBasic />
+</Preview>
+
+Try it with the keyboard: focus a tab, then press Left and Right. Selection follows focus, and Home and End jump to the first and last tab.
+
+Only the active panel is in the DOM. Pass `keepMounted` to a panel if it holds state that must survive a switch.
+
+## With counts
+
+<Preview
+  label="A square counter per tab"
+  code={`<Tabs.Trigger value="open" count={7}>Open</Tabs.Trigger>`}
+>
+  <TabsWithCounts />
+</Preview>
+
+The counter is a square with a 1px rule, not a rounded pill, and it is `aria-hidden` — the count is decorative in the tab context, and announcing "open, seven, tab" slows the tablist down.
+
+## Vertical
+
+<Preview
+  label="Vertical orientation"
+  code={`<Tabs defaultValue="general" orientation="vertical" aria-label="Settings">
+  <Tabs.List>
+    <Tabs.Trigger value="general">General</Tabs.Trigger>
+  </Tabs.List>
+  <Tabs.Panel value="general">…</Tabs.Panel>
+</Tabs>`}
+>
+  <TabsVertical />
+</Preview>
+
+In vertical mode the arrow keys move up and down, and the active marker becomes a right-hand rule rather than an underline.
+
+## Controlled
+
+<Preview
+  label="Selection driven from outside"
+  code={`const [value, setValue] = useState("one");
+
+<Tabs value={value} onValueChange={setValue} defaultValue="one">…</Tabs>`}
+>
+  <TabsControlled />
+</Preview>
+
+`defaultValue` is required even when controlled — it types the value as a string and provides the initial value for the uncontrolled case. Passing both is normal here.
+
+
+## Props
+
+### Tabs
+
+<PropsTable
+  caption="Tabs props"
+  rows={[
+    { name: "defaultValue", type: "string", required: true, description: "Initial selected tab. Required even when controlled." },
+    { name: "value", type: "string", description: "Controlled selected value." },
+    { name: "onValueChange", type: "(value: string) => void", description: "Called when the selection changes." },
+    { name: "orientation", type: "'horizontal' | 'vertical'", defaultValue: "horizontal", description: "Determines which arrow keys move selection." },
+  ]}
+/>
+
+### Tabs.Trigger
+
+<PropsTable
+  caption="Tabs.Trigger props"
+  rows={[
+    { name: "value", type: "string", required: true, description: "Identifies the tab and matches its panel." },
+    { name: "count", type: "number", description: "Renders a square counter after the label." },
+    { name: "disabled", type: "boolean", description: "Removes the tab from the roving order and blocks selection." },
+  ]}
+/>
+
+### Tabs.Panel
+
+<PropsTable
+  caption="Tabs.Panel props"
+  rows={[
+    { name: "value", type: "string", required: true, description: "Matches the trigger's value." },
+    { name: "keepMounted", type: "boolean", defaultValue: "false", description: "Keeps the panel in the DOM while hidden." },
+  ]}
+/>
+
+## Accessibility
+
+The full ARIA tabs contract, implemented rather than approximated:
+
+- `role="tablist"` on `Tabs.List`, with `aria-orientation`.
+- `role="tab"` with `aria-selected`, `aria-controls`, and `id`.
+- `role="tabpanel"` with `aria-labelledby` pointing back at its tab.
+- Roving tabindex: the selected tab is `tabIndex={0}`, the rest are `-1`.
+- Arrow keys move selection and focus together, wrapping at both ends.
+- Home and End jump to the first and last tab.
+- A hidden panel is `hidden` and `tabIndex={-1}`, so it is not reachable while inactive.
+- Using a trigger outside `Tabs` throws a clear error at render rather than silently doing nothing.
+
+<Note title="Selection follows focus" tone="warn">
+  This implementation moves selection when the arrow key moves focus, which is
+  the simpler and more common pattern. If your panels are expensive to render,
+  that will feel slow — in which case use a manual-activation tabset, and accept
+  that Enter or Space is then required to switch.
+</Note>
+
+## Do and don't
+
+<DoDont>
+  <Do>Use tabs for sibling views of the same object.</Do>
+  <Dont>Use tabs for sequential steps. That is a stepper, and it needs different semantics.</Dont>
+  <Do>Keep the label to one or two words.</Do>
+  <Dont>Put a tablist inside a tab panel. It is almost always a layout problem.</Dont>
+</DoDont>
