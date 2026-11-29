@@ -91,14 +91,13 @@
   white-space: nowrap;
 }
 
-/* An ink square: the accent's one seat on the landing page is the primary button. */
+/* The imported logotype: two greens, drawn tall. Height sets the size and the
+   width follows, so the pair of bars keeps its aspect ratio at any zoom. */
 .site__mark {
-  display: grid;
-  place-items: center;
-  width: 1rem;
+  display: block;
+  width: auto;
   height: 1rem;
   flex: none;
-  color: var(--fr-ink);
 }
 
 .site__bar-spacer {
