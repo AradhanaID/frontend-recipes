@@ -1,6 +1,5 @@
 import {
   createContext,
-  forwardRef,
   useCallback,
   useContext,
   useId,
@@ -153,54 +152,58 @@ export function TabsList({
 }
 
 export interface TabsTriggerProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value"> {
+  extends Omit<React.ComponentProps<"button">, "value"> {
   value: string;
   children: React.ReactNode;
   /** Optional count shown as a square counter after the label. */
   count?: number;
 }
 
-export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(
-  function TabsTrigger(
-    { value, count, className, children, onClick, disabled, ...rest },
-    ref,
-  ) {
-    const context = useTabsContext("Tabs.Trigger");
-    const isSelected = context.value === value;
+export function TabsTrigger({
+  value,
+  count,
+  className,
+  children,
+  onClick,
+  disabled,
+  ref,
+  ...rest
+}: TabsTriggerProps): React.JSX.Element {
+  const context = useTabsContext("Tabs.Trigger");
+  const isSelected = context.value === value;
 
-    const setNode = (node: HTMLButtonElement | null) => {
-      context.registerTrigger(value, node);
-      if (typeof ref === "function") ref(node);
-      else if (ref) ref.current = node;
-    };
+  const setNode = (node: HTMLButtonElement | null) => {
+    context.registerTrigger(value, node);
+    if (typeof ref === "function") ref(node);
+    else if (ref) ref.current = node;
+  };
 
-    return (
-      <button
-        ref={setNode}
-        type="button"
-        role="tab"
-        id={`${context.baseId}-tab-${value}`}
-        aria-selected={isSelected}
-        aria-controls={`${context.baseId}-panel-${value}`}
-        tabIndex={isSelected ? 0 : -1}
-        disabled={disabled}
-        className={cx("fr-tabs__trigger", className)}
-        onClick={(event) => {
-          onClick?.(event);
-          if (!event.defaultPrevented) context.setValue(value);
-        }}
-        {...rest}
-      >
-        <span className="fr-tabs__trigger-label">{children}</span>
-        {count !== undefined ? (
-          <span className="fr-tabs__count" aria-hidden="true">
-            {count}
-          </span>
-        ) : null}
-      </button>
-    );
-  },
-);
+  return (
+    <button
+      ref={setNode}
+      type="button"
+      role="tab"
+      id={`${context.baseId}-tab-${value}`}
+      aria-selected={isSelected}
+      aria-controls={`${context.baseId}-panel-${value}`}
+      tabIndex={isSelected ? 0 : -1}
+      disabled={disabled}
+      className={cx("fr-tabs__trigger", className)}
+      onClick={(event) => {
+        onClick?.(event);
+        if (!event.defaultPrevented) context.setValue(value);
+      }}
+      {...rest}
+    >
+      <span className="fr-tabs__trigger-label">{children}</span>
+      {count !== undefined ? (
+        <span className="fr-tabs__count" aria-hidden="true">
+          {count}
+        </span>
+      ) : null}
+    </button>
+  );
+}
 
 export interface TabsPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;

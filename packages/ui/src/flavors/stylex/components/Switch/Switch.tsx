@@ -1,11 +1,10 @@
-import { forwardRef } from "react";
 import * as stylex from "@stylexjs/stylex";
 import { tokens } from "../../styles/tokens.stylex";
 import { sx } from "../../internal/sx";
 import { fieldStyles } from "../../internal/Field";
 
 export interface SwitchProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+  extends Omit<React.ComponentProps<"input">, "type" | "size"> {
   label?: string;
   hint?: string;
   labelPosition?: "start" | "end";
@@ -96,12 +95,15 @@ const styles = stylex.create({
 
 // A checkbox with role="switch": it participates in forms and is announced as a
 // switch, while the track stays square rather than the usual capsule.
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
-  props,
+export function Switch({
+  label,
+  hint,
+  labelPosition = "end",
+  className,
+  id,
   ref,
-) {
-  const { label, hint, labelPosition = "end", className, id, ...rest } = props;
-
+  ...rest
+}: SwitchProps): React.JSX.Element {
   return (
     <div {...sx(className, styles.switch)}>
       <div {...stylex.props(styles.row)}>
@@ -134,4 +136,4 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       ) : null}
     </div>
   );
-});
+}

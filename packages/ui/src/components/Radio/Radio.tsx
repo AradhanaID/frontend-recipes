@@ -1,4 +1,4 @@
-import { createContext, forwardRef, useContext, useId, useMemo } from "react";
+import { createContext, useContext, useId, useMemo } from "react";
 import { cx } from "../../internal/cx";
 import {
   useControllableState,
@@ -91,7 +91,7 @@ export function RadioGroup({
 }
 
 export interface RadioProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "value"> {
+  extends Omit<React.ComponentProps<"input">, "type" | "value"> {
   label: string;
   /** Required when the radio is not inside a RadioGroup. */
   value: string;
@@ -99,12 +99,18 @@ export interface RadioProps
 }
 
 // Inside a RadioGroup this inherits name, checked, and disabled from the group.
-export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
-  props,
+export function Radio({
+  label,
+  value,
+  hint,
+  className,
+  name,
+  checked,
+  onChange,
+  disabled,
   ref,
-) {
-  const { label, value, hint, className, name, checked, onChange, disabled, ...rest } =
-    props;
+  ...rest
+}: RadioProps): React.JSX.Element {
   const group = useContext(RadioGroupContext);
   const isDisabled = disabled ?? group?.disabled ?? false;
 
@@ -133,4 +139,4 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
       </span>
     </label>
   );
-});
+}

@@ -41,10 +41,10 @@ The copy block has a picker above it. The same component is written three ways, 
 **StyleX** needs `@stylexjs/stylex` and its compiler in your build. Styles are declared with `stylex.create` beside the component and applied with `stylex.props`, so there is no class name to keep in sync and no stylesheet to import per component. `tokens.stylex.ts` declares the values with `stylex.defineVars`; they are still custom properties, so [`Theming`](/docs/theming) works the same way in all three flavors.
 
 <Note title="All three are the same component">
-  The prop API, the ARIA, the ref forwarding, and the behaviour are identical
-  across the flavors — only the expression of the styles changes. That is
-  enforced by a test rather than promised by this paragraph: every component is
-  rendered in all three flavors and compared.
+  The prop API, the ARIA, the `ref`, and the behaviour are identical across the
+  flavors — only the expression of the styles changes. That is enforced by a
+  test rather than promised by this paragraph: every component is rendered in
+  all three flavors and compared, refs included.
 </Note>
 
 ## Wire the stylesheets
@@ -90,7 +90,7 @@ A component that holds state or touches the DOM — `Dialog`, `Tabs`, `Switch`, 
 
 ## Requirements
 
-- **React 19 or later.** The components use `useId`, and the dialog uses portals. React 18 will probably work but is not tested against.
+- **React 19 or later.** Not a preference: the components take `ref` as an ordinary prop and type their props with `React.ComponentProps<"…">`, neither of which works in React 18. They also use `useId`, and the dialog uses portals.
 - **A CSS bundler** that supports `@import`, custom properties, and CSS Modules. Any modern setup qualifies: Next.js, Vite, Remix, Parcel.
 - **No CSS preprocessor and no PostCSS plugin** on the default flavor. The styles are plain CSS Modules. Tailwind and StyleX are available as alternatives and need their own tooling.
 - **No font files.** `--fr-font-sans` defaults to the platform UI face (`system-ui`). Point it at your own face in `tokens.css` if you have one.

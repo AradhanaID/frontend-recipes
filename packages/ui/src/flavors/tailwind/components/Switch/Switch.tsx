@@ -1,10 +1,9 @@
-import { forwardRef } from "react";
 import { cx } from "../../internal/cx";
 import { FIELD } from "../../internal/Field";
 import "./switch.css";
 
 export interface SwitchProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
+  extends Omit<React.ComponentProps<"input">, "type" | "size"> {
   label?: string;
   hint?: string;
   labelPosition?: "start" | "end";
@@ -12,12 +11,15 @@ export interface SwitchProps
 
 // A checkbox with role="switch", so forms and announcements come from the
 // platform. The thumb is a ::after, the one thing here needing a stylesheet.
-export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
-  props,
+export function Switch({
+  label,
+  hint,
+  labelPosition = "end",
+  className,
+  id,
   ref,
-) {
-  const { label, hint, labelPosition = "end", className, id, ...rest } = props;
-
+  ...rest
+}: SwitchProps): React.JSX.Element {
   return (
     <div className={cx("flex flex-col gap-1", className)}>
       <div className="flex items-center gap-2">
@@ -60,4 +62,4 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       ) : null}
     </div>
   );
-});
+}

@@ -551,6 +551,94 @@ describe.each(FLAVORS)("flavor: $name", (flavor) => {
       expect(onClose).toHaveBeenCalledTimes(1);
     });
   });
+
+  /* `ref` arrives as an ordinary prop in React 19, so the risk is a control
+     that destructures it and then forgets to put it on the element — or drops
+     it while spreading, which looks identical from the outside. */
+  describe("refs", () => {
+    it("lands a ref on the control, past the Field wrapper", () => {
+      const input = createRef<HTMLInputElement>();
+      const textarea = createRef<HTMLTextAreaElement>();
+      const select = createRef<HTMLSelectElement>();
+
+      render(
+        <>
+          <flavor.Input ref={input} label="Email" />
+          <flavor.Textarea ref={textarea} label="Notes" />
+          <flavor.Select
+            ref={select}
+            label="Plan"
+            options={[{ value: "team", label: "Team" }]}
+          />
+        </>,
+      );
+
+      expect(input.current).toBeInstanceOf(HTMLInputElement);
+      expect(textarea.current).toBeInstanceOf(HTMLTextAreaElement);
+      expect(select.current).toBeInstanceOf(HTMLSelectElement);
+    });
+
+    it("lands a ref on the native input of the label-wrapping controls", () => {
+      const checkbox = createRef<HTMLInputElement>();
+      const radio = createRef<HTMLInputElement>();
+      const toggle = createRef<HTMLInputElement>();
+
+      render(
+        <>
+          <flavor.Checkbox ref={checkbox} label="Terms" />
+          <flavor.Radio ref={radio} label="Solo" value="solo" />
+          <flavor.Switch ref={toggle} label="Notify" />
+        </>,
+      );
+
+      expect(checkbox.current).toBeInstanceOf(HTMLInputElement);
+      expect(radio.current).toBeInstanceOf(HTMLInputElement);
+      expect(toggle.current).toBeInstanceOf(HTMLInputElement);
+    });
+
+    it("gives a tab trigger a ref without giving up its registration", async () => {
+      const user = userEvent.setup();
+      const ref = createRef<HTMLButtonElement>();
+
+      render(
+        <flavor.Tabs defaultValue="one">
+          <flavor.Tabs.List>
+            <flavor.Tabs.Trigger value="one" ref={ref}>
+              One
+            </flavor.Tabs.Trigger>
+            <flavor.Tabs.Trigger value="two">Two</flavor.Tabs.Trigger>
+          </flavor.Tabs.List>
+          <flavor.Tabs.Panel value="one">First</flavor.Tabs.Panel>
+          <flavor.Tabs.Panel value="two">Second</flavor.Tabs.Panel>
+        </flavor.Tabs>,
+      );
+
+      expect(ref.current).toBeInstanceOf(HTMLButtonElement);
+
+      // The context ref and the consumer's ref share one node.
+      ref.current?.focus();
+      await user.keyboard("{ArrowRight}");
+      expect(screen.getByRole("tab", { name: "Two" })).toHaveAttribute(
+        "aria-selected",
+        "true",
+      );
+    });
+
+    it("points a callback ref at the anchor when the button is a link", () => {
+      let seen: Element | null = null;
+      render(
+        <flavor.Button
+          href="/docs"
+          ref={(node) => {
+            seen = node;
+          }}
+        >
+          Docs
+        </flavor.Button>,
+      );
+      expect(seen).toBeInstanceOf(HTMLAnchorElement);
+    });
+  });
 });
 
 describe("flavors agree with each other", () => {

@@ -83,4 +83,4 @@ Being explicit about scope is part of the design:
 - **Not a design system for your brand.** Override tokens; expect to change colours and a font. Do not expect component variants for every case.
 - **Not a full ARIA widget suite.** No combobox, no date picker, no data grid. Those need more machinery than a readable library can carry, and usually a real dependency.
 - **Not a package.** There is no import specifier to add to a manifest, so there is no tree-shaking story and no per-component build matrix. You copy the components you use.
-- **Not backward-compatible with React 18.** `useId` semantics and the portal behaviour this depends on are React 19 behaviours.
+- **Not backward-compatible with React 18.** `ref` as a plain prop, `useId` semantics, and the portal behaviour this depends on are React 19 behaviours. There is no `forwardRef` in the source and no fallback for it.

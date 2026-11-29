@@ -30,53 +30,69 @@ Four rules, in order of how often they are broken:
 1. **No dependencies.** Not a helper package, not an icon set, not a utility library. If you need a function, write it in `src/internal/` and keep it short.
 2. **No inline styles for anything on the token scale.** Colours, spacing, sizes, durations all come from `var(--fr-*)`.
 3. **No new radius.** `border-radius: var(--fr-radius)` or nothing.
-4. **Forward the ref and spread `...rest`.** A component that swallows props is a component you cannot compose with.
+4. **Take `ref` as a prop, and spread `...rest`.** React 19 hands `ref` to a function component as an ordinary prop, so there is nothing to wrap. A component that swallows props is a component you cannot compose with.
 
 ```tsx
-import { forwardRef } from "react";
 import { cx } from "../../internal/cx";
 
-export interface PanelProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface PanelProps extends React.ComponentProps<"div"> {
   tone?: "plain" | "accent";
 }
 
-export const Panel = forwardRef<HTMLDivElement, PanelProps>(function Panel(
-  { tone = "plain", className, children, ...rest },
-  ref,
-) {
+export function Panel({
+  tone = "plain",
+  className,
+  children,
+  ...rest
+}: PanelProps): React.JSX.Element {
   return (
     <div
-      ref={ref}
       className={cx("fr-panel", `fr-panel--${tone}`, className)}
       {...rest}
     >
       {children}
     </div>
   );
-});
+}
 ```
 
+`React.ComponentProps<"div">` is what makes this work: it includes `ref`, which `React.HTMLAttributes<HTMLDivElement>` does not. `ref` rides along inside `...rest` and reaches the element, so the component forwards it without naming it.
+
 Note the destructuring of every prop the component owns before `...rest`. Anything left in `rest` reaches the DOM, so a custom prop that is not destructured becomes an invalid HTML attribute and a React warning.
+
+Never import `forwardRef`. It still works in React 19 but is deprecated, and this library does not use it.
 
 ## Forms use `Field`
 
 Any component that renders a form control must use the `Field` primitive rather than wiring `htmlFor`, `aria-describedby`, and `aria-invalid` itself. `Field` also provides `useFieldContext()` so a control can pick up the ids when it is used inside a parent field.
 
 ```tsx
-export const PanelInput = forwardRef<HTMLInputElement, PanelInputProps>(
-  function PanelInput({ label, hint, error, id, ...rest }, ref) {
-    const control = <PanelInputControl ref={ref} id={id} error={error} {...rest} />;
+export interface PanelInputProps extends React.ComponentProps<"input"> {
+  label?: string;
+  hint?: string;
+  error?: string;
+}
 
-    if (label === undefined) return control;
+export function PanelInput({
+  label,
+  hint,
+  error,
+  id,
+  ...rest
+}: PanelInputProps): React.JSX.Element {
+  const control = <PanelInputControl id={id} error={error} {...rest} />;
 
-    return (
-      <Field label={label} hint={hint} error={error} id={id}>
-        {control}
-      </Field>
-    );
-  },
-);
+  if (label === undefined) return control;
+
+  return (
+    <Field label={label} hint={hint} error={error} id={id}>
+      {control}
+    </Field>
+  );
+}
 ```
+
+`ref` needs no separate mention here: it is part of `ComponentProps<"input">`, so it sits in `...rest` and travels with the rest of the element's props into `PanelInputControl`, which spreads them onto the `<input>`.
 
 <Note title="The context split is not optional">
   The control that reads `useFieldContext` must be a *separate component* from
@@ -172,7 +188,9 @@ A reader who lands on that page has to be able to copy their way to a working co
 
 - [ ] No new dependencies — the folder stands on React alone
 - [ ] Every owned prop destructured; nothing leaks to the DOM
-- [ ] `forwardRef`, and `...rest` forwarded
+- [ ] `ComponentProps<"tag">` for the prop type, so `ref` is part of it
+- [ ] `ref` reaches the element, through `...rest` or a named destructure
+- [ ] No `forwardRef`
 - [ ] Styles use tokens; `border-radius: var(--fr-radius)`
 - [ ] Focus ring visible and square
 - [ ] Form controls built on `Field`
