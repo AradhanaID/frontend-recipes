@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { BookOpen } from "@phosphor-icons/react/dist/ssr/BookOpen";
 import { List } from "@phosphor-icons/react/dist/ssr/List";
 import { Moon } from "@phosphor-icons/react/dist/ssr/Moon";
-import { Square } from "@phosphor-icons/react/dist/ssr/Square";
 import { Sun } from "@phosphor-icons/react/dist/ssr/Sun";
 import { X } from "@phosphor-icons/react/dist/ssr/X";
 import { THEME_STORAGE_KEY } from "@/lib/theme-script";
@@ -46,9 +45,14 @@ export function SiteHeader(): React.JSX.Element {
     <>
       <header className="site__bar">
         <Link href="/" className="site__brand">
-          <span className="site__mark" aria-hidden="true">
-            <Square size={15} weight="fill" />
-          </span>
+          {/* The brand text beside it carries the name, so the mark is decorative. */}
+          <img
+            src="/logo.svg"
+            alt=""
+            width={160}
+            height={136}
+            className="site__mark"
+          />
           Frontend Recipes
         </Link>
 
