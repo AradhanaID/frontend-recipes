@@ -44,7 +44,7 @@
   height: 1.25rem;
   margin: 0;
   background: var(--fr-surface-sunken);
-  border: var(--fr-rule-width) solid var(--fr-rule);
+  border: var(--fr-rule-width) solid var(--fr-rule-strong);
   border-radius: var(--fr-radius);
   cursor: pointer;
   transition: background-color var(--fr-duration-base) var(--fr-ease);

@@ -45,7 +45,7 @@ export function Checkbox({
           className={cx(
             "fr-checkbox",
             "mt-[0.1875rem] grid size-4 flex-none cursor-pointer appearance-none place-content-center rounded-none",
-            "border border-rule bg-surface",
+            "border border-rule-strong bg-surface",
             "transition-colors duration-(--fr-duration-fast) ease-fr",
             "hover:not-disabled:border-accent",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",

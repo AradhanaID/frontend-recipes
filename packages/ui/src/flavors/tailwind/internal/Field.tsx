@@ -24,7 +24,7 @@ export const CONTROL = [
   "text-body leading-[1.4]",
   "placeholder:text-subtle",
   "transition-colors duration-(--fr-duration-fast) ease-fr",
-  "hover:not-disabled:not-aria-invalid:border-rule",
+  "hover:not-disabled:not-aria-invalid:border-rule-strong",
   "focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent",
   "aria-invalid:border-danger aria-invalid:focus-visible:outline-danger",
   "disabled:bg-disabled disabled:text-disabled-ink disabled:border-disabled disabled:cursor-not-allowed",

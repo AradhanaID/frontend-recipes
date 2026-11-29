@@ -51,7 +51,7 @@ const styles = stylex.create({
     backgroundColor: tokens.sunken,
     borderStyle: "solid",
     borderWidth: tokens.ruleWidth,
-    borderColor: tokens.rule,
+    borderColor: tokens.ruleStrong,
     borderRadius: tokens.radius,
     cursor: "pointer",
     transitionProperty: "background-color",

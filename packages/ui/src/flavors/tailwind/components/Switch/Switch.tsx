@@ -30,7 +30,7 @@ export function Switch({
           role="switch"
           className={cx(
             "fr-switch flex-none cursor-pointer appearance-none",
-            "relative m-0 h-5 w-9 rounded-none border border-rule bg-sunken",
+            "relative m-0 h-5 w-9 rounded-none border border-rule-strong bg-sunken",
             "transition-colors duration-(--fr-duration-base) ease-fr",
             "checked:border-accent checked:bg-accent-soft",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",

@@ -195,7 +195,7 @@ textarea {
 }
 
 .fr-control:hover:not(:disabled):not([aria-invalid="true"]) {
-  border-color: var(--fr-rule);
+  border-color: var(--fr-rule-strong);
 }
 
 .fr-control:focus-visible {
@@ -227,7 +227,7 @@ textarea {
   width: 1rem;
   height: 1rem;
   background: var(--fr-surface);
-  border: var(--fr-rule-width) solid var(--fr-rule);
+  border: var(--fr-rule-width) solid var(--fr-rule-strong);
   border-radius: var(--fr-radius);
   display: grid;
   place-content: center;

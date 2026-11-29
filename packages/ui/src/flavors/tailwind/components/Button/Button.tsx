@@ -55,7 +55,7 @@ const VARIANT = {
     "focus-visible:outline-ink",
   ].join(" "),
   secondary: [
-    "bg-surface text-ink border-rule",
+    "bg-surface text-ink border-rule-strong",
     "hover:not-disabled:bg-sunken",
     "active:not-disabled:bg-ink active:not-disabled:text-paper",
   ].join(" "),

@@ -81,7 +81,7 @@
 .variantSecondary {
   background: var(--fr-surface);
   color: var(--fr-ink);
-  border-color: var(--fr-rule);
+  border-color: var(--fr-rule-strong);
 }
 
 .variantSecondary:hover:not(:disabled) {

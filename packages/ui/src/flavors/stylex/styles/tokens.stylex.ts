@@ -15,6 +15,7 @@ export const tokens = stylex.defineVars({
 
   /* Rules */
   rule: `var(--fr-rule)`,
+  ruleStrong: `var(--fr-rule-strong)`,
   ruleSoft: `var(--fr-rule-soft)`,
 
   /* Accent */

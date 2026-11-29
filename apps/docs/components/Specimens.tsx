@@ -22,7 +22,7 @@ const coreSwatches: SwatchData[] = [
     token: "--fr-ink",
     light: "#2A2A2A",
     dark: "#F2F2EF",
-    usage: "Text and structural rules",
+    usage: "Text, control edges",
   },
   {
     name: "Ink muted",
@@ -44,6 +44,20 @@ const coreSwatches: SwatchData[] = [
     light: "#F4F4F2",
     dark: "#1B1B1B",
     usage: "Inline code, recessed stages",
+  },
+  {
+    name: "Rule",
+    token: "--fr-rule",
+    light: "#D1D1CC",
+    dark: "#3A3A37",
+    usage: "Outlines, section boundaries",
+  },
+  {
+    name: "Rule strong",
+    token: "--fr-rule-strong",
+    light: "#2A2A2A",
+    dark: "#F2F2EF",
+    usage: "Control edges, hard shadow",
   },
   {
     name: "Rule soft",
