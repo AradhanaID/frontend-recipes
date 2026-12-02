@@ -51,7 +51,7 @@ h5,
 h6 {
   font-weight: var(--fr-weight-semibold);
   line-height: var(--fr-leading-heading);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -96,8 +96,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--fr-ink);
-  color: var(--fr-paper);
+  background: var(--fr-accent);
+  color: var(--fr-accent-ink);
 }
 
 /* ---- Shared utility classes used across components ---- */

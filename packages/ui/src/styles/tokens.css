@@ -8,41 +8,44 @@
   /* Core surfaces — flat by default; separation comes from rules, not fills. */
   --fr-paper: #ffffff;
   --fr-surface: #ffffff;
-  --fr-surface-sunken: #f4f4f2;
-  --fr-ink: #2a2a2a;
-  --fr-ink-muted: #5a5a5a;
-  --fr-ink-subtle: #747470;
+  --fr-surface-sunken: #f5f5f5;
+  --fr-ink: #262626;
+  --fr-ink-muted: #525252;
+  --fr-ink-subtle: #737373;
 
   /* Rules — soft divides, rule bounds, strong marks a control edge. A boundary
      is a hairline tone; only controls and active markers earn the ink one. */
-  --fr-rule: #d1d1cc;
-  --fr-rule-strong: #2a2a2a;
-  --fr-rule-soft: #e2e2df;
+  --fr-rule: #e5e5e5;
+  --fr-rule-strong: #262626;
+  --fr-rule-soft: #ededed;
 
-  /* Accent: Racing Green. Reserved for interaction, never decoration. */
-  --fr-accent: #00665e;
+  /* Accent: Emerald. Reserved for interaction, never decoration. `bright` is
+     ornament only — marks and arrows, never a label or a fill that carries one. */
+  --fr-accent: #047857;
   --fr-accent-ink: #ffffff;
-  --fr-accent-soft: #e6f2f0;
-  --fr-accent-hover: #004f49;
+  --fr-accent-soft: #ecfdf5;
+  --fr-accent-hover: #065f46;
+  --fr-accent-bright: #10b981;
 
-  /* Status */
+  /* Status. Success stays a true green rather than a second emerald, so a badge
+     tone never reads as the accent. */
   --fr-danger: #a81f24;
   --fr-danger-soft: #fbeaeb;
   --fr-danger-ink: #ffffff;
-  --fr-success: #1d6b45;
-  --fr-success-soft: #e6f2eb;
+  --fr-success: #15803d;
+  --fr-success-soft: #f0fdf4;
   --fr-success-ink: #ffffff;
   --fr-warning: #7a5312;
   --fr-warning-soft: #f8efdf;
   --fr-warning-ink: #ffffff;
 
   /* Inverse surfaces */
-  --fr-inverse-surface: #2a2a2a;
+  --fr-inverse-surface: #262626;
   --fr-inverse-ink: #ffffff;
 
   /* Disabled */
-  --fr-disabled-surface: #f0f0ee;
-  --fr-disabled-ink: #7c7c78;
+  --fr-disabled-surface: #f0f0f0;
+  --fr-disabled-ink: #737373;
 
   /* Hard shadow: no blur, ever. */
   --fr-shadow-hard: 3px 3px 0 var(--fr-rule-strong);
@@ -109,61 +112,63 @@
 }
 
 /* Dark re-derives rather than inverting: the ground stays near-black and the
-   accent lifts so it still clears AA (#6FCFC2 on #0B0B0B is 10.73:1). */
+   accent lifts so it still clears AA (#34D399 on #0A0A0A is 10.33:1). */
 [data-theme="dark"] {
-  --fr-paper: #0b0b0b;
-  --fr-surface: #131313;
-  --fr-surface-sunken: #1b1b1b;
-  --fr-ink: #f2f2ef;
-  --fr-ink-muted: #a8a8a3;
-  --fr-ink-subtle: #7d7d78;
+  --fr-paper: #0a0a0a;
+  --fr-surface: #141414;
+  --fr-surface-sunken: #1c1c1c;
+  --fr-ink: #f5f5f5;
+  --fr-ink-muted: #a3a3a3;
+  --fr-ink-subtle: #7a7a7a;
 
-  --fr-rule: #3a3a37;
-  --fr-rule-strong: #f2f2ef;
-  --fr-rule-soft: #2b2b2b;
+  --fr-rule: #3a3a3a;
+  --fr-rule-strong: #f5f5f5;
+  --fr-rule-soft: #2a2a2a;
 
-  --fr-accent: #6fcfc2;
-  --fr-accent-ink: #06201d;
-  --fr-accent-soft: #122b28;
-  --fr-accent-hover: #8fded3;
+  --fr-accent: #34d399;
+  --fr-accent-ink: #022c22;
+  --fr-accent-soft: #052e22;
+  --fr-accent-hover: #6ee7b7;
+  --fr-accent-bright: #34d399;
 
-  --fr-danger: #ff8a8a;
-  --fr-danger-soft: #2e1416;
+  --fr-danger: #fca5a5;
+  --fr-danger-soft: #2e1214;
   --fr-danger-ink: #240708;
-  --fr-success: #6fd39b;
-  --fr-success-soft: #10251a;
+  --fr-success: #86efac;
+  --fr-success-soft: #0d2415;
   --fr-success-ink: #04150c;
   --fr-warning: #e2b262;
   --fr-warning-soft: #2a2011;
   --fr-warning-ink: #1c1305;
 
-  --fr-inverse-surface: #f2f2ef;
-  --fr-inverse-ink: #0b0b0b;
+  --fr-inverse-surface: #f5f5f5;
+  --fr-inverse-ink: #0a0a0a;
 
   --fr-disabled-surface: #1f1f1f;
-  --fr-disabled-ink: #6a6a66;
+  --fr-disabled-ink: #6a6a6a;
 
-  --fr-shadow-hard: 3px 3px 0 #f2f2ef;
-  --fr-shadow-hard-sm: 2px 2px 0 #f2f2ef;
+  --fr-shadow-hard: 3px 3px 0 #f5f5f5;
+  --fr-shadow-hard-sm: 2px 2px 0 #f5f5f5;
 }
 
 /* Opt-in inverse region: use for a closing band or a deliberate contrast strip. */
 [data-theme="inverse"] {
-  --fr-paper: #2a2a2a;
-  --fr-surface: #2a2a2a;
-  --fr-surface-sunken: #343434;
+  --fr-paper: #171717;
+  --fr-surface: #171717;
+  --fr-surface-sunken: #242424;
   --fr-ink: #ffffff;
-  --fr-ink-muted: #b9b9b4;
-  --fr-ink-subtle: #8e8e89;
-  --fr-rule: #4a4a48;
+  --fr-ink-muted: #b5b5b5;
+  --fr-ink-subtle: #8a8a8a;
+  --fr-rule: #3d3d3d;
   --fr-rule-strong: #ffffff;
-  --fr-rule-soft: #3f3f3f;
-  --fr-accent: #6fcfc2;
-  --fr-accent-ink: #06201d;
-  --fr-accent-soft: #1b3a37;
-  --fr-accent-hover: #8fded3;
+  --fr-rule-soft: #2e2e2e;
+  --fr-accent: #34d399;
+  --fr-accent-ink: #022c22;
+  --fr-accent-soft: #052e22;
+  --fr-accent-hover: #6ee7b7;
+  --fr-accent-bright: #34d399;
   --fr-inverse-surface: #ffffff;
-  --fr-inverse-ink: #2a2a2a;
+  --fr-inverse-ink: #171717;
   --fr-shadow-hard: 3px 3px 0 #ffffff;
   --fr-shadow-hard-sm: 2px 2px 0 #ffffff;
 }

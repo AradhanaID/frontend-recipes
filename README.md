@@ -58,7 +58,7 @@ Boxy, ruled, and deliberately restrained.
 
 - Every corner is square. One token, `--fr-radius: 0`, used by every component and never overridden.
 - Edges are 1px rules. There is exactly one shadow in the system and it has no blur (`3px 3px 0`).
-- Paper, ink, and one accent (Racing Green) reserved for interaction.
+- Paper, ink, and one accent (Emerald) reserved for interaction, plus a bright emerald held back for ornament.
 - No font ships with the library. `--fr-font-sans` defaults to the platform UI face, so a component you copy renders correctly before you make any typographic decision. The docs site sets its own face locally, and no component depends on it.
 
 ## Notes

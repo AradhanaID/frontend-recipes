@@ -16,14 +16,14 @@ The token set is defined twice: once on `:root` and once on `[data-theme="dark"]
 ```css
 :root {
   --fr-paper: #ffffff;
-  --fr-ink: #2a2a2a;
-  --fr-accent: #00665e;
+  --fr-ink: #262626;
+  --fr-accent: #047857;
 }
 
 [data-theme="dark"] {
-  --fr-paper: #0b0b0b;
-  --fr-ink: #f2f2ef;
-  --fr-accent: #6fcfc2;
+  --fr-paper: #0a0a0a;
+  --fr-ink: #f5f5f5;
+  --fr-accent: #34d399;
 }
 ```
 
@@ -102,7 +102,7 @@ That script is about 200 bytes and eliminates the flash entirely. It is the only
 Override at any level. A scoped override is usually better than a global one:
 
 ```css
-/* A different brand accent, globally. Racing Green is the default; replace the
+/* A different brand accent, globally. Emerald is the default; replace the
    three accent tokens together or the hover and soft fills will not follow. */
 :root {
   --fr-accent: #1f4d8f;

@@ -45,7 +45,8 @@ export const frTheme: {
       settings: { foreground: "var(--fr-accent)" },
     },
     {
-      // Literals: strings, template text, and numbers.
+      // Literals: strings, template text, and numbers. Strings stay in ink so a
+      // block does not carry two competing greens; only keywords are accented.
       scope: [
         "string",
         "string.template",
@@ -54,7 +55,7 @@ export const frTheme: {
         "constant.character",
         "punctuation.definition.string",
       ],
-      settings: { foreground: "var(--fr-success)" },
+      settings: { foreground: "var(--fr-ink)" },
     },
     {
       // Names that are declared: types, classes, functions.

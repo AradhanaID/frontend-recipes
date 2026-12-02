@@ -58,14 +58,29 @@
 
 /* ---- Shell ---- */
 
+/* The whole site sits inside one hairline frame, the way the portfolio does:
+   a ruled band at the top, then a body that continues the frame's edges. */
 .site {
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
   background: var(--fr-paper);
 }
 
-/* The header is a ruled band, not a floating bar. No shadow, no blur. */
+.site__frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 86rem;
+  margin: 0 auto;
+  border-right: var(--fr-rule-width) solid var(--fr-rule);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+  border-left: var(--fr-rule-width) solid var(--fr-rule);
+}
+
+/* The header is a ruled band, not a floating bar. No shadow, no blur; its top
+   rule is what closes the frame, since the frame runs the full viewport. */
 .site__bar {
   position: sticky;
   top: 0;
@@ -141,14 +156,13 @@
 
 /* ---- Docs layout — rail, article, outline ---- */
 
+/* Inside the frame, so the frame owns the width and the centring. */
 .shell {
   flex: 1 1 auto;
   display: grid;
   grid-template-columns: 14rem minmax(0, 1fr);
   align-items: start;
   width: 100%;
-  max-width: 86rem;
-  margin: 0 auto;
 }
 
 .shell__rail {
@@ -234,7 +248,7 @@
   flex-direction: column;
 }
 
-/* An ink rule in the gutter plus a weight change; the accent is spent elsewhere. */
+/* An accent rule in the gutter plus a weight change marks the current page. */
 .rail__link {
   display: block;
   padding: 0.25rem 0 var(--fr-space-1) var(--fr-space-3);
@@ -246,13 +260,13 @@
 }
 
 .rail__link:hover {
-  color: var(--fr-ink);
+  color: var(--fr-accent);
 }
 
 .rail__link[aria-current="page"] {
   color: var(--fr-ink);
   font-weight: var(--fr-weight-semibold);
-  border-left-color: var(--fr-ink);
+  border-left-color: var(--fr-accent);
 }
 
 /* ---- Outline ---- */
@@ -297,7 +311,7 @@
 .page-head__title {
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: var(--fr-weight-semibold);
-  line-height: 1.03;
+  line-height: 1.1;
   letter-spacing: -0.025em;
   color: var(--fr-ink);
   max-width: 22ch;
@@ -368,7 +382,7 @@
 }
 
 .heading-anchor:hover {
-  color: var(--fr-ink);
+  color: var(--fr-accent);
 }
 
 @media (hover: none) {
@@ -430,13 +444,17 @@
   color: var(--fr-ink);
 }
 
+/* Inline code is the portfolio's emerald chip: a pale fill, a tinted rule in
+   the same hue, and accent ink. */
 .prose :not(pre) > code {
   padding: 0.08em 0.3em;
-  background: var(--fr-surface-sunken);
+  background: var(--fr-accent-soft);
+  border: var(--fr-rule-width) solid
+    color-mix(in srgb, var(--fr-accent) 30%, transparent);
   border-radius: var(--fr-radius);
   font-family: var(--fr-font-mono);
   font-size: 0.85em;
-  color: var(--fr-ink);
+  color: var(--fr-accent);
   white-space: nowrap;
 }
 
@@ -689,10 +707,12 @@
 
 .source__lead code {
   padding: 0.08em 0.3em;
-  background: var(--fr-surface-sunken);
+  background: var(--fr-accent-soft);
+  border: var(--fr-rule-width) solid
+    color-mix(in srgb, var(--fr-accent) 30%, transparent);
   font-family: var(--fr-font-mono);
   font-size: 0.85em;
-  color: var(--fr-ink);
+  color: var(--fr-accent);
 }
 
 /* The path sits inside the same 1px frame, so the file name reads as a heading. */
@@ -894,6 +914,11 @@ details.source__file[open] > summary {
   padding: var(--fr-space-4) var(--fr-space-4) var(--fr-space-4) 0;
   text-decoration: none;
   color: var(--fr-ink);
+  transition: background-color var(--fr-duration-fast) var(--fr-ease);
+}
+
+.pager__link:hover {
+  background: var(--fr-surface-sunken);
 }
 
 .pager__link:hover .pager__title {
@@ -950,8 +975,8 @@ details.source__file[open] > summary {
 .hero__title {
   font-size: clamp(2.5rem, 5.4vw, 3.9rem);
   font-weight: var(--fr-weight-semibold);
-  line-height: 1.01;
-  letter-spacing: -0.035em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   color: var(--fr-ink);
   max-width: 17ch;
 }
@@ -984,7 +1009,7 @@ details.source__file[open] > summary {
   font-family: var(--fr-font-mono);
   font-size: var(--fr-text-small);
   line-height: 1.8;
-  color: var(--fr-ink);
+  color: var(--fr-accent);
 }
 
 .hero__artifact-note {
@@ -1039,16 +1064,20 @@ details.source__file[open] > summary {
   padding: var(--fr-space-3) 0;
   text-decoration: none;
   color: var(--fr-ink);
+  transition: background-color var(--fr-duration-fast) var(--fr-ease);
 }
 
 .index__link:hover {
   color: var(--fr-accent);
+  background: var(--fr-surface-sunken);
 }
 
+/* Icons and arrows are ornament: they sit at the bright emerald at rest, the
+   way the portfolio's links do, and darken to the accent with the row. */
 .index__icon {
   display: grid;
   place-items: center;
-  color: var(--fr-ink-subtle);
+  color: var(--fr-accent-bright);
 }
 
 .index__link:hover .index__icon {
@@ -1068,7 +1097,7 @@ details.source__file[open] > summary {
 .index__arrow {
   display: grid;
   place-items: center;
-  color: var(--fr-ink-subtle);
+  color: var(--fr-accent-bright);
 }
 
 .index__link:hover .index__arrow {
@@ -1120,6 +1149,10 @@ details.source__file[open] > summary {
 }
 
 @media (max-width: 54rem) {
+  .site__frame {
+    border-right: 0;
+    border-left: 0;
+  }
   .site__nav-toggle {
     display: grid;
   }

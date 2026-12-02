@@ -23,6 +23,7 @@ export const tokens = stylex.defineVars({
   accentInk: `var(--fr-accent-ink)`,
   accentSoft: `var(--fr-accent-soft)`,
   accentHover: `var(--fr-accent-hover)`,
+  accentBright: `var(--fr-accent-bright)`,
 
   /* Status */
   danger: `var(--fr-danger)`,

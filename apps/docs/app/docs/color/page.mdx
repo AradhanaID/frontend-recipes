@@ -5,7 +5,7 @@ export const metadata = {
   title: "Color",
 };
 
-Pure white ground, grayish-black ink, and one accent: **Aston Martin Racing Green** `#00665E`.
+Pure white ground, near-black ink, and one accent: **Emerald** `#047857`.
 
 There is no secondary brand colour, no gradient, and no tint scale. That is not a limitation of effort — it is the system. When everything is neutral except the one thing you can act on, affordances stop competing with decoration.
 
@@ -15,15 +15,15 @@ There is no secondary brand colour, no gradient, and no tint scale. That is not 
 
 The ground is pure `#FFFFFF`, and separation comes from rules rather than from tinted surfaces. A page and a card are the same colour; what distinguishes them is a 1px line, which is why the system reads as a technical drawing rather than a stack of panels.
 
-That line is `--fr-rule` at `#D1D1CC`, a hairline tone. Ink is reserved for what has to be found by touch and keyboard — a control's edge, an active marker — so the page reads as one surface rather than a wireframe.
+That line is `--fr-rule` at `#E5E5E5`, a hairline neutral. Ink is reserved for what has to be found by touch and keyboard — a control's edge, an active marker — so the page reads as one surface rather than a wireframe.
 
-Ink is `#2A2A2A`, not black. It measures 14.35:1 on white — comfortably AAA — and avoids the glare of a pure `#000` on a pure white field while still reading as ink at every size.
+Ink is `#262626`, not black. It measures 15.13:1 on white — comfortably AAA — and avoids the glare of a pure `#000` on a pure white field while still reading as ink at every size.
 
 ## The accent
 
 <AccentSwatches />
 
-`#00665E` is the published Aston Martin Racing Green, used here as the library's only accent at **6.86:1** on white.
+`#047857` is emerald-700, used as the library's only accent at **5.48:1** on white.
 
 It has exactly four jobs, and a given view uses it for **one** of them:
 
@@ -33,17 +33,30 @@ It has exactly four jobs, and a given view uses it for **one** of them:
 4. Inline links inside prose, and selected fills via `--fr-accent-soft`.
 
 <Note title="The accent is already spoken for" tone="warn">
-  Racing Green fills the primary button. That means on a view with a primary
-  action, the focus ring stays ink and the active rail item uses weight rather
-  than colour. Do not put green on the button, the link, the badge, and the focus
-  ring in the same view — that is the `accent everywhere` tell, not a brand.
+  Emerald fills the primary button. That means on a view with a primary action,
+  the focus ring stays ink and the active rail item uses weight and an accent
+  rule. Do not put emerald on the button, the link, the badge, and the focus ring
+  in the same view — that is the `accent everywhere` tell, not a brand.
 </Note>
+
+## The second emerald is not an accent
+
+`--fr-accent-bright` is `#10B981`, emerald-500, and it measures **2.54:1** on white — it fails AA for text by a wide margin.
+
+It exists because the brightest emerald is the one thing that reads as *this* system at a glance: the mark's right-hand bar, the arrow that trails a link, the icon in front of a row. Those are ornament. So the token is deliberately restricted:
+
+- **Allowed:** marks, icons, decorative arrows, the bar in the logo, a hover hairline.
+- **Forbidden:** a label, a link's text, a button fill, a focus ring, anything a reader must be able to read or target.
+
+The split mirrors the accent's own rule. `--fr-accent` is the colour of *doing*; `--fr-accent-bright` is the colour of *pointing*. One is legible, one is loud, and the loud one never carries a word.
 
 ## Status colours
 
 <StatusSwatches />
 
-Each is tuned for AA on its own ground: danger 7.28:1, success 6.48:1, warning 6.83:1 on white. None of them is the accent, so a status never reads as interactivity.
+Each is tuned for AA on its own ground: danger 7.28:1, success 5.02:1, warning 6.83:1 on white. None of them is the accent, so a status never reads as interactivity.
+
+`success` stays a true green rather than a second emerald on purpose. The badge page shows its `accent` and `success` tones side by side, and two emeralds there would be indistinguishable — which would cost the tone its whole meaning.
 
 ## Contrast
 
@@ -51,14 +64,15 @@ Every text/background pairing in the library meets WCAG AA at minimum.
 
 | Pairing | Ratio | Result |
 | --- | --- | --- |
-| Ink on paper | 14.35:1 | AAA |
-| Ink muted on paper | 6.90:1 | AAA |
-| Ink subtle on paper | 4.69:1 | AA |
-| Racing Green on paper | 6.86:1 | AA |
-| White on Racing Green | 6.86:1 | AA |
+| Ink on paper | 15.13:1 | AAA |
+| Ink muted on paper | 7.81:1 | AAA |
+| Ink subtle on paper | 4.74:1 | AA |
+| Emerald on paper | 5.48:1 | AA |
+| White on Emerald | 5.48:1 | AA |
+| Emerald on accent-soft | 5.21:1 | AA |
 | Danger on paper | 7.28:1 | AA |
 
-These are the light-theme values. The dark theme is tuned separately rather than inverted — inverting a palette is how you end up with `#FFFFFF` text on pure black, which smears on OLED displays and reads louder than it needs to. The dark accent lifts to `#6FCFC2`, which measures 10.67:1 on the `#0B0B0B` ground.
+These are the light-theme values. The dark theme is tuned separately rather than inverted — inverting a palette is how you end up with `#FFFFFF` text on pure black, which smears on OLED displays and reads louder than it needs to. The dark accent lifts to `#34D399`, which measures 10.30:1 on the `#0A0A0A` ground.
 
 ## Dark mode
 

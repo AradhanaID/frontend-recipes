@@ -33,8 +33,10 @@ export default function RootLayout({
       </head>
       <body>
         <div className="site">
-          <SiteHeader />
-          {children}
+          <div className="site__frame">
+            <SiteHeader />
+            {children}
+          </div>
         </div>
       </body>
     </html>

@@ -51,7 +51,7 @@ All visual decisions resolve to CSS custom properties. Override them at any leve
 
 ```css
 :root {
-  --fr-accent: #0f7a5a;
+  --fr-accent: #047857;
   --fr-font-sans: "Your Face", system-ui, sans-serif;
 }
 
@@ -78,7 +78,7 @@ Themes are attribute-scoped, so a subtree can be forced:
 
 - `--fr-radius` is `0` and every component uses it. There are no rounded corners anywhere.
 - Edges are 1px rules; the single shadow has no blur.
-- One accent colour, reserved for interaction — focus, checked state, links, active markers.
+- One accent colour, reserved for interaction — focus, checked state, links, active markers. `--fr-accent-bright` is the same hue held back for ornament only; it does not clear AA, so it never carries text.
 - Labels are required props on form controls. There is no way to render an input without an accessible name except by supplying `aria-label` yourself.
 - `error` sets `aria-invalid`, links the message by `aria-describedby`, and announces it in a `role="alert"` region.
 

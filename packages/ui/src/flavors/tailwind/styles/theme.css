@@ -30,6 +30,7 @@
   --color-accent-ink: var(--fr-accent-ink);
   --color-accent-soft: var(--fr-accent-soft);
   --color-accent-hover: var(--fr-accent-hover);
+  --color-accent-bright: var(--fr-accent-bright);
 
   /* Status */
   --color-danger: var(--fr-danger);

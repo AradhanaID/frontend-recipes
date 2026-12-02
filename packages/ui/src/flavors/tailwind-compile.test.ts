@@ -127,6 +127,7 @@ describe("tailwind flavor compiles", () => {
       "accent-ink",
       "accent-soft",
       "accent-hover",
+      "accent-bright",
       "danger",
       "danger-ink",
       "danger-soft",
