@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { Browser } from "@phosphor-icons/react/dist/ssr/Browser";
 import { CaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { CheckSquare } from "@phosphor-icons/react/dist/ssr/CheckSquare";
@@ -37,47 +36,29 @@ export default function HomePage(): React.JSX.Element {
   return (
     <main className="landing">
       <section className="hero">
-        <div>
-          <h1 className="hero__title">
-            A UI library you install by copy and paste.
-          </h1>
+        <h1 className="hero__title">
+          A UI library you install by copy and paste.
+        </h1>
 
-          <p className="hero__lede">
-            Twelve React components with no dependencies, no package to install,
-            and no build step. Open a component page, copy its source, paste it
-            into your project. It runs.
-          </p>
+        <p className="hero__lede">
+          Twelve React components with no dependencies, no package to install,
+          and no build step. Open a component page, copy its source, paste it
+          into your project. It runs.
+        </p>
 
-          <div className="hero__actions">
-            <Link
-              href="/docs"
-              className="fr-button fr-button--primary fr-button--lg"
-            >
-              Read the docs
-            </Link>
-            <Link
-              href="/docs/quick-start"
-              className="fr-button fr-button--secondary fr-button--lg"
-            >
-              Quick start
-            </Link>
-          </div>
-        </div>
-
-        {/* The artifact is the thing the page is about — a component dropped into
-          a project — shown, not described. No label strip: the code says what
-          it is. */}
-        <div className="hero__artifact">
-          <pre>
-            <code>{`ui/components/Button/
-  Button.tsx
-  button.css
-
-import { Button } from "../ui/components/Button/Button";`}</code>
-          </pre>
-          <div className="hero__artifact-note">
-            No install. React 19 is the only requirement.
-          </div>
+        <div className="hero__actions">
+          <Link
+            href="/docs"
+            className="fr-button fr-button--primary fr-button--lg"
+          >
+            Read the docs
+          </Link>
+          <Link
+            href="/docs/quick-start"
+            className="fr-button fr-button--secondary fr-button--lg"
+          >
+            Quick start
+          </Link>
         </div>
       </section>
 
@@ -100,9 +81,6 @@ import { Button } from "../ui/components/Button/Button";`}</code>
                   </span>
                   <span className="index__name">{component.title}</span>
                   <span className="index__role">{component.role}</span>
-                  <span className="index__arrow" aria-hidden="true">
-                    <ArrowUpRight size={14} />
-                  </span>
                 </Link>
               </li>
             );

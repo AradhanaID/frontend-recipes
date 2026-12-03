@@ -950,24 +950,19 @@ details.source__file[open] > summary {
 /* ---- Landing — an editorial page, not a feature grid ---- */
 
 .landing {
+  width: 100%;
   max-width: 72rem;
   margin: 0 auto;
   padding: 0 var(--fr-space-6);
 }
 
-/* Asymmetric on purpose: the claim at reading measure, the artifact on the right. */
+/* The claim at reading measure; the title and lede caps set the column. */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: var(--fr-space-8);
-  align-items: end;
   padding: var(--fr-space-9) 0 var(--fr-space-8);
 }
 
 @media (max-width: 56rem) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--fr-space-6);
     padding: var(--fr-space-7) 0 var(--fr-space-6);
   }
 }
@@ -996,30 +991,8 @@ details.source__file[open] > summary {
   margin-top: var(--fr-space-6);
 }
 
-/* The artifact: the thing the page is about, shown rather than described. */
-.hero__artifact {
-  border: var(--fr-rule-width) solid var(--fr-rule);
-  border-radius: var(--fr-radius);
-}
-
-.hero__artifact pre {
-  margin: 0;
-  padding: var(--fr-space-3);
-  overflow-x: auto;
-  font-family: var(--fr-font-mono);
-  font-size: var(--fr-text-small);
-  line-height: 1.8;
-  color: var(--fr-accent);
-}
-
-.hero__artifact-note {
-  padding: var(--fr-space-2) var(--fr-space-3);
-  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
-  font-size: var(--fr-text-micro);
-  color: var(--fr-ink-subtle);
-}
-
-/* The component index is a ruled list — one row per component, no cards. */
+/* The component index is a ruled catalogue: cells share one hairline grid,
+   collapsed at the joins, so twelve entries read as one drawing. */
 .index {
   border-top: var(--fr-rule-width) solid var(--fr-rule);
   padding: var(--fr-space-6) 0 var(--fr-space-7);
@@ -1047,21 +1020,26 @@ details.source__file[open] > summary {
 }
 
 .index__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: var(--fr-rule-width) solid var(--fr-rule-soft);
+  border-left: var(--fr-rule-width) solid var(--fr-rule-soft);
 }
 
 .index__row {
+  border-right: var(--fr-rule-width) solid var(--fr-rule-soft);
   border-bottom: var(--fr-rule-width) solid var(--fr-rule-soft);
 }
 
 .index__link {
-  display: grid;
-  grid-template-columns: 1.5rem 8rem minmax(0, 1fr) 1rem;
-  align-items: center;
-  gap: var(--fr-space-3);
-  padding: var(--fr-space-3) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: var(--fr-space-4);
   text-decoration: none;
   color: var(--fr-ink);
   transition: background-color var(--fr-duration-fast) var(--fr-ease);
@@ -1072,8 +1050,8 @@ details.source__file[open] > summary {
   background: var(--fr-surface-sunken);
 }
 
-/* Icons and arrows are ornament: they sit at the bright emerald at rest, the
-   way the portfolio's links do, and darken to the accent with the row. */
+/* The icon is ornament: it sits at the bright emerald at rest, the way the
+   portfolio's links do, and darkens to the accent with the cell. */
 .index__icon {
   display: grid;
   place-items: center;
@@ -1085,32 +1063,15 @@ details.source__file[open] > summary {
 }
 
 .index__name {
+  margin-top: var(--fr-space-5);
   font-size: var(--fr-text-body);
   font-weight: var(--fr-weight-semibold);
 }
 
 .index__role {
+  margin-top: var(--fr-space-1);
   font-size: var(--fr-text-small);
   color: var(--fr-ink-muted);
-}
-
-.index__arrow {
-  display: grid;
-  place-items: center;
-  color: var(--fr-accent-bright);
-}
-
-.index__link:hover .index__arrow {
-  color: var(--fr-accent);
-}
-
-@media (max-width: 40rem) {
-  .index__link {
-    grid-template-columns: 1.25rem minmax(0, 1fr) 1rem;
-  }
-  .index__role {
-    display: none;
-  }
 }
 
 /* Closing band, on the inverse ground. */
