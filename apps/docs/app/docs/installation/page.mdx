@@ -32,11 +32,11 @@ The `ui/` folder sits beside `app/`, which is why a page imports `../ui/...`. Pu
 
 ## Styling flavors
 
-The copy block has a picker above it. The same component is written three ways, and you choose the one your project already uses. The live examples on every page render the plain-CSS build, because that is the one this site itself imports — what the picker changes is the code you copy.
+The copy block sits below a picker in the site header. The same component is written three ways, and you choose the one your project already uses. The live examples on every page render the plain-CSS build, because that is the one this site itself imports — what the picker changes is the code you copy.
 
-**CSS Modules** is the default and needs nothing new. Each component imports its own `button.module.css`, so its class names are scoped to it and cannot collide with your application's. This is the smallest setup and the one the library is written in.
+**Tailwind** is the default and is what the picker opens on. It needs Tailwind CSS 4 and no config file. The shared `theme.css` maps every library token onto a Tailwind theme name, so a class reads `bg-accent` or `border-rule-soft` rather than an arbitrary value, and `@source` points Tailwind at the folder you copied into. The values still live in `tokens.css`, so overriding a token retunes both the utilities and anything else you write against the same names. Two components ship a small stylesheet beside them — the checkbox tick, the radio dot, the switch thumb, and the dialog scrim are generated content and keyframes, which utility classes cannot express.
 
-**Tailwind** needs Tailwind CSS 4 and no config file. The shared `theme.css` maps every library token onto a Tailwind theme name, so a class reads `bg-accent` or `border-rule-soft` rather than an arbitrary value, and `@source` points Tailwind at the folder you copied into. The values still live in `tokens.css`, so overriding a token retunes both the utilities and anything else you write against the same names. Two components ship a small stylesheet beside them — the checkbox tick, the radio dot, the switch thumb, and the dialog scrim are generated content and keyframes, which utility classes cannot express.
+**CSS Modules** needs nothing new. Each component imports its own `button.module.css`, so its class names are scoped to it and cannot collide with your application's. This is the library's own expression and the smallest setup — no tooling beyond a bundler.
 
 **StyleX** needs `@stylexjs/stylex` and its compiler in your build. Styles are declared with `stylex.create` beside the component and applied with `stylex.props`, so there is no class name to keep in sync and no stylesheet to import per component. `tokens.stylex.ts` declares the values with `stylex.defineVars`; they are still custom properties, so [`Theming`](/docs/theming) works the same way in all three flavors.
 
@@ -92,7 +92,7 @@ A component that holds state or touches the DOM — `Dialog`, `Tabs`, `Switch`, 
 
 - **React 19 or later.** Not a preference: the components take `ref` as an ordinary prop and type their props with `React.ComponentProps<"…">`, neither of which works in React 18. They also use `useId`, and the dialog uses portals.
 - **A CSS bundler** that supports `@import`, custom properties, and CSS Modules. Any modern setup qualifies: Next.js, Vite, Remix, Parcel.
-- **No CSS preprocessor and no PostCSS plugin** on the default flavor. The styles are plain CSS Modules. Tailwind and StyleX are available as alternatives and need their own tooling.
+- **No CSS preprocessor and no PostCSS plugin** in the CSS Modules flavor. The styles are plain CSS Modules. Tailwind and StyleX are available as alternatives and need their own tooling.
 - **No font files.** `--fr-font-sans` defaults to the platform UI face (`system-ui`). Point it at your own face in `tokens.css` if you have one.
 
 ## Working inside this repository

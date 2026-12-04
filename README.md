@@ -6,7 +6,7 @@ The premise: a component library should be small enough that you could rebuild i
 
 Each component page on the docs site opens with its exact source, read from `packages/ui/src` at build time, so there is no gap between what a page shows and what the library contains.
 
-Every component exists in three styling flavors — **CSS Modules** (the default), **Tailwind**, and **StyleX** — and the copy block on each page lets the reader pick. The prop API, the ARIA, and the behavior are identical across all three; only the expression of the styles changes, and a test enforces the parity.
+Every component exists in three styling flavors — **Tailwind** (the default), **CSS Modules**, and **StyleX** — and a picker in the site header sets which one the copy blocks print. The prop API, the ARIA, and the behavior are identical across all three; only the expression of the styles changes, and a test enforces the parity.
 
 ## Layout
 
@@ -17,7 +17,7 @@ frontend-recipes/
    └─ src/
       ├─ components/         canonical tree (tsx + css + test)
       ├─ flavors/
-      │  ├─ css-modules/     what the copy block prints by default
+      │  ├─ css-modules/     plain CSS Modules, the library's own expression
       │  ├─ tailwind/        utility classes over a @theme mapping
       │  └─ stylex/          stylex.create over typed token variables
       ├─ internal/           cx, useControllableState, Field, focus, slug

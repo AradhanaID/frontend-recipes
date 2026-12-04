@@ -1,6 +1,8 @@
 import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { FLAVORS } from "./flavors";
+import type { FlavorId, FlavorMeta } from "./flavors";
 import { highlight } from "./highlight";
 
 /* Every read here happens at build time: the docs routes are statically
@@ -120,34 +122,6 @@ function exportsOf(source: string): string[] {
     (match) => match[1]!,
   );
 }
-
-export type FlavorId = "css-modules" | "tailwind" | "stylex";
-
-export interface FlavorMeta {
-  id: FlavorId;
-  /** Segment label in the switcher. */
-  label: string;
-  /** What the reader has to have installed, in one line. */
-  requires: string;
-}
-
-export const FLAVORS: FlavorMeta[] = [
-  {
-    id: "css-modules",
-    label: "CSS Modules",
-    requires: "Nothing. Any bundler that understands .module.css.",
-  },
-  {
-    id: "tailwind",
-    label: "Tailwind",
-    requires: "Tailwind CSS 4, with no config file.",
-  },
-  {
-    id: "stylex",
-    label: "StyleX",
-    requires: "@stylexjs/stylex, plus the StyleX compiler in your build.",
-  },
-];
 
 interface FlavorDefinition extends FlavorMeta {
   /** Directory under packages/ui/src that holds this flavor's tree. */
