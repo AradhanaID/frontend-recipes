@@ -10,6 +10,7 @@ import { Sun } from "@phosphor-icons/react/dist/ssr/Sun";
 import { X } from "@phosphor-icons/react/dist/ssr/X";
 import { THEME_STORAGE_KEY } from "@/lib/theme-script";
 import { navGroups } from "@/lib/nav";
+import { FlavorPicker } from "./FlavorPicker";
 import { RailNav } from "./RailNav";
 
 type Theme = "light" | "dark";
@@ -24,6 +25,9 @@ export function SiteHeader(): React.JSX.Element {
   // The mobile menu is open only for the route it was opened on, so navigating
   // closes it without an effect.
   const menuOpen = menuOpenFor === pathname;
+  // Copy blocks exist only under /docs, so the picker has nothing to act on
+  // elsewhere and stays out of the bar there.
+  const onDocs = pathname.startsWith("/docs");
 
   const toggleTheme = () => {
     const current =
@@ -97,6 +101,12 @@ export function SiteHeader(): React.JSX.Element {
           </button>
         </div>
       </header>
+
+      {onDocs ? (
+        <div className="docs-bar">
+          <FlavorPicker />
+        </div>
+      ) : null}
 
       {menuOpen ? (
         <div className="mobile-nav__panel" id="mobile-nav">

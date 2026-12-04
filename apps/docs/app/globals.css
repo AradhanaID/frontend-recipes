@@ -54,6 +54,9 @@
 
 :root {
   --fr-font-sans: "Miranda Sans", "Helvetica Neue", Arial, sans-serif;
+  /* The docs sub-bar's height. The rail and outline offsets are derived from
+     it, so the three cannot drift apart. */
+  --docs-bar-height: 2.75rem;
 }
 
 /* ---- Shell ---- */
@@ -154,6 +157,25 @@
   border-color: var(--fr-rule-soft);
 }
 
+/* The docs sub-bar: the flavor picker's own band under the header. It is a
+   reading decision, not chrome — the choice applies to every copy block on the
+   page and outlives the block it was made in, so it belongs above all of them
+   rather than inside one. */
+.docs-bar {
+  position: sticky;
+  top: 3rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-3);
+  height: var(--docs-bar-height);
+  /* The same gutter as the bar above, so the picker sits in one column with
+     the brand and the rail titles and not a hair left of them. */
+  padding: 0 var(--fr-space-5);
+  background: var(--fr-paper);
+  border-bottom: var(--fr-rule-width) solid var(--fr-rule);
+}
+
 /* ---- Docs layout — rail, article, outline ---- */
 
 /* Inside the frame, so the frame owns the width and the centring. */
@@ -167,8 +189,8 @@
 
 .shell__rail {
   position: sticky;
-  top: 3rem;
-  height: calc(100vh - 3rem);
+  top: calc(3rem + var(--docs-bar-height));
+  height: calc(100vh - 3rem - var(--docs-bar-height));
   overflow-y: auto;
   padding: var(--fr-space-5) var(--fr-space-4) var(--fr-space-8) var(--fr-space-5);
   border-right: var(--fr-rule-width) solid var(--fr-rule-soft);
@@ -193,7 +215,7 @@
 
 .shell__outline {
   position: sticky;
-  top: 5rem;
+  top: calc(3rem + var(--docs-bar-height) + var(--fr-space-4));
   font-size: var(--fr-text-small);
 }
 
@@ -625,33 +647,22 @@
   margin: var(--fr-space-5) 0;
 }
 
-/* The flavor picker: a ruled row of segments, ink on the active one. The accent is spent on the page's primary action, so selection is weight and fill. */
+/* The flavor picker: a ruled row of segments, flat on purpose — the band it
+   sits in is already the frame, so a second box around it would read as a
+   nested control. Selection is weight and fill; the accent is spent on the
+   page's primary action. */
 .flavor {
-  margin: 0 0 var(--fr-space-4);
-  padding: 0;
-  border: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--fr-space-1);
+  margin: 0;
   min-width: 0;
 }
 
-.flavor__legend {
-  padding: 0;
-  margin-bottom: var(--fr-space-2);
-  font-size: var(--fr-text-micro);
-  font-weight: var(--fr-weight-semibold);
-  letter-spacing: var(--fr-tracking-micro);
-  text-transform: uppercase;
-  color: var(--fr-ink-subtle);
-}
-
-.flavor__segments {
-  display: inline-flex;
-  border: var(--fr-rule-width) solid var(--fr-rule);
-  border-radius: var(--fr-radius);
-  overflow: hidden;
-}
-
 .flavor__segment {
-  padding: var(--fr-space-1) var(--fr-space-3);
+  padding: 0.1875rem var(--fr-space-2);
+  border: var(--fr-rule-width) solid transparent;
+  border-radius: var(--fr-radius);
   font-size: var(--fr-text-small);
   font-weight: var(--fr-weight-medium);
   color: var(--fr-ink-muted);
@@ -660,10 +671,6 @@
   transition:
     background-color var(--fr-duration-fast) var(--fr-ease),
     color var(--fr-duration-fast) var(--fr-ease);
-}
-
-.flavor__segment + .flavor__segment {
-  border-left: var(--fr-rule-width) solid var(--fr-rule);
 }
 
 .flavor__segment:hover {
